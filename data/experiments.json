@@ -1,0 +1,1490 @@
+[
+  {
+    "id": "Q1A",
+    "questionNumber": "Q1 (A)",
+    "title": "Linear Search (Non-Recursive)",
+    "category": "Searching",
+    "originalQuestion": "Write a C program to implement Linear Search Using Non-Recursive Approach.",
+    "logic": "Scan the array from index 0 to n-1, comparing each element with the key; stop at the first match.",
+    "complexity": "Time O(n), Space O(1)",
+    "keywords": ["linear search", "sequential search", "iterative", "non-recursive", "array", "q1a", "q1 a"],
+    "definition": "Linear Search (also called Sequential Search) is the simplest searching technique. It examines the elements of a list one by one, from the first element to the last, and compares each with the required value (key) until a match is found or the list ends. The non-recursive version does this using an ordinary loop.",
+    "whyWeNeedIt": "Many real lists are unsorted, so faster methods such as binary search cannot be used. Linear search needs no preparation of the data, works on any list, and is the basic building block for understanding every other searching technique.",
+    "realTimeExample": "Searching for a friend's name in an unsorted contact list: you start from the first contact and check one name after another until you find the name or reach the end of the list.",
+    "applications": [
+      "Searching an element in small or unsorted arrays and lists",
+      "Looking up a name in a contact list or a record in a small file",
+      "Searching in linked lists, where random access is not available",
+      "Checking whether a value is present in a set of inputs (validation)"
+    ],
+    "advantages": [
+      "Very simple to understand and program",
+      "Works on unsorted data, no sorting is required",
+      "Works on arrays as well as linked lists",
+      "Needs only O(1) extra memory (iterative version)"
+    ],
+    "disadvantages": [
+      "Slow for large lists - time is O(n)",
+      "In the worst case every element must be compared",
+      "Much less efficient than binary search or hashing on big data"
+    ],
+    "aim": "To write a C program to search for an element in an array using the non-recursive (iterative) Linear Search technique and display its position.",
+    "algorithm": [
+      "Start.",
+      "Read the number of elements n and store the elements in the array a[0..n-1].",
+      "Read the element to be searched (key) and set found = 0.",
+      "Set i = 0.",
+      "Repeat steps 6 and 7 while i < n.",
+      "If a[i] == key, display the position (i + 1) and index i, set found = 1 and stop the loop.",
+      "Otherwise increment i by 1.",
+      "If found = 0, display that the element is not found.",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\nint main() {\n    int n, i, key, found = 0;\n    printf(\"Enter number of elements: \");\n    scanf(\"%d\", &n);\n    int a[n];\n    printf(\"Enter %d elements: \", n);\n    for (i = 0; i < n; i++)\n        scanf(\"%d\", &a[i]);\n    printf(\"Enter the element to search: \");\n    scanf(\"%d\", &key);\n    for (i = 0; i < n; i++) {\n        if (a[i] == key) {\n            printf(\"Element %d found at position %d (index %d)\\n\",\n                   key, i + 1, i);\n            found = 1;\n            break;\n        }\n    }\n    if (!found)\n        printf(\"Element %d not found in the array\\n\", key);\n    return 0;\n}",
+    "sampleOutput": "Enter number of elements: 5\nEnter 5 elements: 10 25 30 45 50\nEnter the element to search: 45\nElement 45 found at position 4 (index 3)",
+    "result": "The program was compiled and executed. For the array 10 25 30 45 50 and key 45, the element was found at position 4 (index 3). Thus non-recursive Linear Search was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What is Linear Search?", "a": "Linear Search is a sequential searching method that checks each element of a list one by one from the start until the target key is found or the list ends."},
+      {"q": "What is the best-case and worst-case time complexity of Linear Search?", "a": "Best-case complexity is O(1) when the key is at index 0; worst-case and average-case complexity is O(n)."},
+      {"q": "Does Linear Search require the array to be sorted?", "a": "No, Linear Search works on both sorted and unsorted arrays."},
+      {"q": "Why is a 'found' flag and 'break' statement used in the loop?", "a": "The 'break' stops the loop immediately after finding the first match, and the 'found' flag tracks whether to print 'not found' after the loop."},
+      {"q": "What is the difference between position and index in C arrays?", "a": "Array index starts from 0 (i), whereas human-readable position starts from 1 (i + 1)."}
+    ]
+  },
+  {
+    "id": "Q1B",
+    "questionNumber": "Q1 (B)",
+    "title": "Linear Search (Recursive) - Student Roll Numbers",
+    "category": "Searching",
+    "originalQuestion": "A teacher maintains a list of student roll numbers in an unsorted array and wants to find a particular student's roll number. Develop a Recursive C program using Linear Search to locate the roll number and display its position.",
+    "logic": "Function checks a[i]; if i reaches n return -1 (base case), if a[i]==key return i (base case), else call itself with i+1.",
+    "complexity": "Time O(n), Space O(n) (call stack)",
+    "keywords": ["linear search", "recursive", "roll numbers", "recursion", "q1b", "q1 b"],
+    "definition": "Recursive Linear Search is the same sequential search, but instead of a loop the function calls itself. Each call checks one element; if it is not the key, the function calls itself for the remaining part of the array (next index). The recursion stops at two base cases: the key is found, or the end of the array is reached.",
+    "whyWeNeedIt": "Recursion breaks a big problem into a smaller identical problem, which is a core idea in data structures (trees, divide and conquer). Writing linear search recursively trains the student to identify base cases and recursive calls.",
+    "realTimeExample": "A teacher checks an unsorted attendance sheet: 'Is it this roll number? If not, check the rest of the sheet.' Checking one entry and then handing the remaining sheet to the same procedure is exactly how the recursive function works.",
+    "applications": [
+      "Teaching and understanding recursion with arrays",
+      "Searching in small unsorted lists where short code is preferred",
+      "Recursive processing of lists in functional-style programs",
+      "Searching items in structures that are naturally recursive (list of lists)"
+    ],
+    "advantages": [
+      "Code is short and clear",
+      "Shows the base-case / recursive-case idea very well",
+      "No explicit loop variable is needed",
+      "Works on unsorted data"
+    ],
+    "disadvantages": [
+      "Uses O(n) stack space because of n nested calls",
+      "A very large array may cause stack overflow",
+      "Function-call overhead makes it slower than the loop version",
+      "Time is still O(n)"
+    ],
+    "aim": "To write a recursive C program that uses Linear Search to locate a student's roll number in an unsorted array and display its position.",
+    "algorithm": [
+      "Start.",
+      "Read the number of students n, the roll numbers into a[0..n-1] and the roll number to search.",
+      "Call linearSearch(a, n, roll, 0).",
+      "In linearSearch(a, n, key, i): if i >= n, return -1 (base case: not found).",
+      "If a[i] == key, return i (base case: found).",
+      "Otherwise return linearSearch(a, n, key, i + 1) (recursive call).",
+      "In main(), if the returned value is not -1, display position (value + 1); otherwise display 'not found'.",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\nint linearSearch(int a[], int n, int key, int i) {\n    if (i >= n)\n        return -1;\n    if (a[i] == key)\n        return i;\n    return linearSearch(a, n, key, i + 1);\n}\nint main() {\n    int n, i, roll, pos;\n    printf(\"Enter number of students: \");\n    scanf(\"%d\", &n);\n    int a[n];\n    printf(\"Enter %d roll numbers: \", n);\n    for (i = 0; i < n; i++)\n        scanf(\"%d\", &a[i]);\n    printf(\"Enter roll number to search: \");\n    scanf(\"%d\", &roll);\n    pos = linearSearch(a, n, roll, 0);\n    if (pos != -1)\n        printf(\"Roll number %d found at position %d\\n\", roll, pos + 1);\n    else\n        printf(\"Roll number %d not found\\n\", roll);\n    return 0;\n}",
+    "sampleOutput": "Enter number of students: 6\nEnter 6 roll numbers: 105 101 110 103 108 102\nEnter roll number to search: 103\nRoll number 103 found at position 4",
+    "result": "The program was compiled and executed. For the roll numbers 105 101 110 103 108 102 and key 103, the roll number was found at position 4. Thus recursive Linear Search was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What are the base cases in recursive Linear Search?", "a": "There are two base cases: if i >= n return -1 (not found), and if a[i] == key return i (found)."},
+      {"q": "What is the space complexity of recursive Linear Search?", "a": "O(n) because each recursive call adds a frame to the system call stack."},
+      {"q": "What happens if a very large array is passed to recursive Linear Search?", "a": "It may cause a stack overflow error due to too many nested function calls."},
+      {"q": "Why do we return -1 when the element is not found?", "a": "-1 is an invalid array index, so it clearly signals to main() that the search failed."},
+      {"q": "Which is faster in practice: iterative or recursive Linear Search?", "a": "Iterative Linear Search is faster because it has no function-call overhead and uses O(1) space."}
+    ]
+  },
+  {
+    "id": "Q2A",
+    "questionNumber": "Q2 (A)",
+    "title": "Binary Search (Non-Recursive)",
+    "category": "Searching",
+    "originalQuestion": "Write a C program to implement Binary Search Using Non-Recursive Approach.",
+    "logic": "Keep low and high; mid = low+(high-low)/2. If a[mid]==key found; if key<a[mid] set high=mid-1, else low=mid+1. Array must be sorted.",
+    "complexity": "Time O(log n), Space O(1)",
+    "keywords": ["binary search", "non-recursive", "iterative", "sorted array", "divide and conquer", "q2a", "q2 a"],
+    "definition": "Binary Search is a divide-and-conquer searching technique that works on a sorted array. It compares the key with the middle element; if they are equal the search ends, if the key is smaller the search continues in the left half, otherwise in the right half. Each step discards half of the remaining elements. The non-recursive version uses a while loop with low, high and mid.",
+    "whyWeNeedIt": "Linear search becomes too slow for large data. Because binary search halves the search space each time, one million sorted items need only about 20 comparisons. It is the standard method for fast searching in sorted data.",
+    "realTimeExample": "Finding a word in a dictionary: you open the book in the middle, see whether the word comes before or after that page, and then repeat the same step on only that half until the word is found.",
+    "applications": [
+      "Dictionary, telephone directory and index look-up",
+      "Searching in database indexes and sorted files",
+      "Finding a record by ID in a sorted table",
+      "Debugging by bisection (finding the faulty version), numerical root finding"
+    ],
+    "advantages": [
+      "Very fast - time complexity O(log n)",
+      "Needs only O(1) extra space in the iterative form",
+      "Ideal for large sorted data"
+    ],
+    "disadvantages": [
+      "The array must be sorted first",
+      "Needs random access, so it does not suit linked lists",
+      "Keeping the array sorted after insertions and deletions is costly"
+    ],
+    "aim": "To write a C program to search for an element in a sorted array using the non-recursive Binary Search technique.",
+    "algorithm": [
+      "Start.",
+      "Read n and the n elements of the array in ascending order; read the key and set found = 0.",
+      "Set low = 0 and high = n - 1.",
+      "Repeat while low <= high: calculate mid = low + (high - low) / 2.",
+      "If a[mid] == key, display the position (mid + 1), set found = 1 and stop.",
+      "Else if key < a[mid], set high = mid - 1; otherwise set low = mid + 1.",
+      "If found = 0, display that the element is not found.",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\nint main() {\n    int n, i, key, low, high, mid, found = 0;\n    printf(\"Enter number of elements: \");\n    scanf(\"%d\", &n);\n    int a[n];\n    printf(\"Enter %d elements in sorted (ascending) order: \", n);\n    for (i = 0; i < n; i++)\n        scanf(\"%d\", &a[i]);\n    printf(\"Enter the element to search: \");\n    scanf(\"%d\", &key);\n    low = 0;\n    high = n - 1;\n    while (low <= high) {\n        mid = low + (high - low) / 2;\n        if (a[mid] == key) {\n            printf(\"Element %d found at position %d (index %d)\\n\",\n                   key, mid + 1, mid);\n            found = 1;\n            break;\n        } else if (key < a[mid])\n            high = mid - 1;\n        else\n            low = mid + 1;\n    }\n    if (!found)\n        printf(\"Element %d not found in the array\\n\", key);\n    return 0;\n}",
+    "sampleOutput": "Enter number of elements: 7\nEnter 7 elements in sorted (ascending) order: 10 20 30 40 50 60 70\nEnter the element to search: 60\nElement 60 found at position 6 (index 5)",
+    "result": "The program was compiled and executed. For the sorted array 10 20 30 40 50 60 70 and key 60, the element was found at position 6 (index 5). Thus non-recursive Binary Search was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What is the prerequisite for Binary Search?", "a": "The input array must be sorted (either in ascending or descending order)."},
+      {"q": "Why do we write mid = low + (high - low) / 2 instead of (low + high) / 2?", "a": "To prevent integer overflow when low and high are very large numbers."},
+      {"q": "What is the time complexity of Binary Search?", "a": "Best case is O(1) (middle element matches), while average and worst case are O(log n)."},
+      {"q": "Why can't Binary Search be applied efficiently on a Singly Linked List?", "a": "Because linked lists do not support O(1) random access to the middle element."},
+      {"q": "What is the stopping condition for the while loop in iterative Binary Search?", "a": "The loop runs while low <= high; if low becomes greater than high, the element is not present."}
+    ]
+  },
+  {
+    "id": "Q2B",
+    "questionNumber": "Q2 (B)",
+    "title": "Binary Search (Recursive) - Library Book IDs",
+    "category": "Searching",
+    "originalQuestion": "A library maintains book identification numbers in a sorted array and wants to quickly locate a particular book ID. Develop a Recursive C program using Binary Search to find the book ID and display its position.",
+    "logic": "Same as binary search but the function calls itself on the left or right half. Base cases: low>high (not found) and a[mid]==key (found).",
+    "complexity": "Time O(log n), Space O(log n) (call stack)",
+    "keywords": ["binary search", "recursive", "library", "book id", "q2b", "q2 b"],
+    "definition": "Recursive Binary Search applies the same halving idea, but the function calls itself on the left half or the right half of the sorted array. The base cases are low > high (key not present) and a[mid] == key (key found).",
+    "whyWeNeedIt": "It expresses binary search in the natural divide-and-conquer form, making the code short and the logic easy to prove correct. It also shows how a recursive call can reduce the problem size by half.",
+    "realTimeExample": "A librarian looking for a book ID on a shelf arranged in increasing order checks the middle book first; if the required ID is smaller she looks only at the left half of the shelf, otherwise at the right half, and repeats the same step.",
+    "applications": [
+      "Searching book IDs, roll numbers or account numbers in sorted lists",
+      "Searching in sorted data inside libraries and databases",
+      "Basis for recursive divide-and-conquer algorithms",
+      "Searching the answer in a sorted range (e.g., guess-the-number problems)"
+    ],
+    "advantages": [
+      "Time is O(log n) - very fast",
+      "Short and elegant code",
+      "Recursion depth is only log n, so stack use is small"
+    ],
+    "disadvantages": [
+      "Data must be sorted",
+      "Uses O(log n) stack space, more than the iterative form",
+      "Function-call overhead; needs random access (arrays)"
+    ],
+    "aim": "To write a recursive C program that uses Binary Search to find a book ID in a sorted array and display its position.",
+    "algorithm": [
+      "Start.",
+      "Read the number of books n, the book IDs in sorted order and the ID to search.",
+      "Call binarySearch(a, 0, n - 1, id).",
+      "In binarySearch(a, low, high, key): if low > high, return -1 (not found).",
+      "Compute mid = low + (high - low) / 2.",
+      "If a[mid] == key, return mid.",
+      "If key < a[mid], return binarySearch(a, low, mid - 1, key); otherwise return binarySearch(a, mid + 1, high, key).",
+      "In main(), display position (result + 1) if the result is not -1; otherwise display 'not found'.",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\nint binarySearch(int a[], int low, int high, int key) {\n    if (low > high)\n        return -1;\n    int mid = low + (high - low) / 2;\n    if (a[mid] == key)\n        return mid;\n    else if (key < a[mid])\n        return binarySearch(a, low, mid - 1, key);\n    else\n        return binarySearch(a, mid + 1, high, key);\n}\nint main() {\n    int n, i, id, pos;\n    printf(\"Enter number of books: \");\n    scanf(\"%d\", &n);\n    int a[n];\n    printf(\"Enter %d book IDs in sorted order: \", n);\n    for (i = 0; i < n; i++)\n        scanf(\"%d\", &a[i]);\n    printf(\"Enter the book ID to search: \");\n    scanf(\"%d\", &id);\n    pos = binarySearch(a, 0, n - 1, id);\n    if (pos != -1)\n        printf(\"Book ID %d found at position %d\\n\", id, pos + 1);\n    else\n        printf(\"Book ID %d not found\\n\", id);\n    return 0;\n}",
+    "sampleOutput": "Enter number of books: 6\nEnter 6 book IDs in sorted order: 1001 1005 1010 1020 1035 1050\nEnter the book ID to search: 1020\nBook ID 1020 found at position 4",
+    "result": "The program was compiled and executed. For the sorted IDs 1001 1005 1010 1020 1035 1050 and key 1020, the book ID was found at position 4. Thus recursive Binary Search was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "Which algorithmic paradigm does Recursive Binary Search follow?", "a": "It follows the Divide and Conquer paradigm."},
+      {"q": "What is the space complexity of Recursive Binary Search?", "a": "O(log n) due to the maximum recursion depth on the call stack."},
+      {"q": "What are the two base cases in this recursive function?", "a": "1) low > high (returns -1, not found), and 2) a[mid] == key (returns mid, found)."},
+      {"q": "In how many comparisons can Binary Search search 1,024 sorted elements?", "a": "At most log2(1024) + 1 = 11 comparisons."},
+      {"q": "Why do we pass low = 0 and high = n - 1 initially?", "a": "Because valid indices in a C array of size n range from 0 to n - 1."}
+    ]
+  },
+  {
+    "id": "Q3A",
+    "questionNumber": "Q3 (A)",
+    "title": "Stack ADT using Array",
+    "category": "Stack & Queue",
+    "originalQuestion": "Write a C program to implement Stack ADT operations using Array.",
+    "logic": "Array with variable top=-1. Push: check overflow, then stack[++top]=x. Pop: check underflow, then top--. Peek reads stack[top]. LIFO order.",
+    "complexity": "Push/Pop/Peek O(1)",
+    "keywords": ["stack", "adt", "array", "lifo", "push", "pop", "peek", "overflow", "underflow", "q3a", "q3 a"],
+    "definition": "A Stack is a linear data structure that follows the LIFO (Last In, First Out) principle. Insertion (push) and deletion (pop) take place only at one end called the top. When it is implemented with an array, a variable 'top' (initially -1) tracks the position of the last inserted element, and the array size gives the maximum capacity.",
+    "whyWeNeedIt": "Many problems need the most recent item to be handled first - undoing actions, returning from function calls, matching brackets, going back in a browser. A stack provides this behaviour with O(1) operations and very simple code.",
+    "realTimeExample": "A pile of plates in a canteen: a new plate is placed on top, and the plate taken for use is also the top one, so the last plate placed is the first plate removed.",
+    "applications": [
+      "Function call management (call stack) and recursion",
+      "Undo / Redo in editors and the browser Back button",
+      "Expression evaluation and infix to postfix conversion",
+      "Balanced parentheses checking and depth-first search"
+    ],
+    "advantages": [
+      "Push, pop and peek are all O(1)",
+      "Simple to implement using an array",
+      "Contiguous memory gives fast access"
+    ],
+    "disadvantages": [
+      "Fixed size - stack overflow when the array is full",
+      "Unused array space is wasted if the stack stays small",
+      "Only the top element is accessible; no random access or searching"
+    ],
+    "aim": "To write a C program to implement the Stack ADT operations (Push, Pop, Peek and Display) using an array.",
+    "algorithm": [
+      "Start. Declare the array stack[MAX] (MAX = 5) and set top = -1.",
+      "Display the menu (Push, Pop, Peek, Display, Exit) and read the choice.",
+      "PUSH: if top == MAX - 1, display 'Stack Overflow'; otherwise set top = top + 1 and stack[top] = x.",
+      "POP: if top == -1, display 'Stack Underflow'; otherwise display stack[top] and set top = top - 1.",
+      "PEEK: if top == -1, display 'Stack is empty'; otherwise display stack[top].",
+      "DISPLAY: if top == -1, display 'Stack is empty'; otherwise print the elements from index top down to 0.",
+      "Repeat steps 2 to 6 until the choice is 5 (Exit).",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\n#define MAX 5\nint stack[MAX];\nint top = -1;\nvoid push(int x) {\n    if (top == MAX - 1) {\n        printf(\"Stack Overflow! Cannot push %d\\n\", x);\n        return;\n    }\n    stack[++top] = x;\n    printf(\"%d pushed onto the stack\\n\", x);\n}\nvoid pop() {\n    if (top == -1) {\n        printf(\"Stack Underflow! Stack is empty\\n\");\n        return;\n    }\n    printf(\"%d popped from the stack\\n\", stack[top--]);\n}\nvoid peek() {\n    if (top == -1)\n        printf(\"Stack is empty\\n\");\n    else\n        printf(\"Top element is %d\\n\", stack[top]);\n}\nvoid display() {\n    int i;\n    if (top == -1) {\n        printf(\"Stack is empty\\n\");\n        return;\n    }\n    printf(\"Stack elements (top to bottom): \");\n    for (i = top; i >= 0; i--)\n        printf(\"%d \", stack[i]);\n    printf(\"\\n\");\n}\nint main() {\n    int choice, x;\n    while (1) {\n        printf(\"\\n--- STACK MENU ---\\n\");\n        printf(\"1.Push 2.Pop 3.Peek 4.Display 5.Exit\\n\");\n        printf(\"Enter your choice: \");\n        if (scanf(\"%d\", &choice) != 1) break;\n        switch (choice) {\n            case 1: printf(\"Enter value to push: \");\n                    scanf(\"%d\", &x);\n                    push(x);\n                    break;\n            case 2:\n                    pop();\n                    break;\n            case 3:\n                    peek();\n                    break;\n            case 4:\n                    display();\n                    break;\n            case 5: printf(\"Exiting...\\n\");\n                    return 0;\n            default: printf(\"Invalid choice\\n\");\n        }\n    }\n    return 0;\n}",
+    "sampleOutput": "--- STACK MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter value to push: 10\n10 pushed onto the stack\n--- STACK MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter value to push: 20\n20 pushed onto the stack\n--- STACK MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter value to push: 30\n30 pushed onto the stack\n--- STACK MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 4\nStack elements (top to bottom): 30 20 10 \n--- STACK MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nTop element is 30\n--- STACK MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 2\n30 popped from the stack\n--- STACK MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 4\nStack elements (top to bottom): 20 10 \n--- STACK MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 2\n20 popped from the stack\n--- STACK MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 2\n10 popped from the stack\n--- STACK MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nStack Underflow! Stack is empty\n--- STACK MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nStack is empty\n--- STACK MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 5\nExiting...",
+    "result": "The program was compiled and executed. 10, 20 and 30 were pushed; Display showed 30 20 10 and Peek showed 30; the elements were popped in the order 30, 20, 10, and Stack Underflow was reported on popping an empty stack. Thus the Stack ADT using an array was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What does LIFO stand for?", "a": "Last In, First Out — the most recently inserted element is removed first."},
+      {"q": "Why is top initialized to -1?", "a": "-1 indicates that the stack is initially empty since valid array indices start at 0."},
+      {"q": "What is Stack Overflow and Stack Underflow?", "a": "Overflow occurs when pushing onto a full stack (top == MAX - 1); Underflow occurs when popping from an empty stack (top == -1)."},
+      {"q": "What is the difference between Pop and Peek?", "a": "Pop removes and returns the top element, while Peek only views the top element without removing it."},
+      {"q": "What is the time complexity of Push, Pop, and Peek?", "a": "All three operations take O(1) constant time."}
+    ]
+  },
+  {
+    "id": "Q3B",
+    "questionNumber": "Q3 (B)",
+    "title": "Queue ADT (Print Jobs) using Array",
+    "category": "Stack & Queue",
+    "originalQuestion": "A computer lab maintains a queue of print jobs, where the first submitted document is printed first. Develop a C program using Queue ADT to implement Enqueue, Dequeue, Peek, and Display operations.",
+    "logic": "Circular array queue (front, size). Enqueue adds at rear=(front+size)%MAX; Dequeue removes from front and moves front=(front+1)%MAX. FIFO order.",
+    "complexity": "Enqueue/Dequeue/Peek O(1)",
+    "keywords": ["queue", "adt", "print jobs", "circular array", "fifo", "enqueue", "dequeue", "q3b", "q3 b"],
+    "definition": "A Queue is a linear data structure that follows the FIFO (First In, First Out) principle. Elements are inserted at the rear (enqueue) and removed from the front (dequeue). In the circular-array implementation the index wraps around using the modulus operator, so freed positions at the front are reused.",
+    "whyWeNeedIt": "Whenever things must be served in the order of arrival - print jobs, customers, network packets - a queue gives fairness. The circular form avoids the wastage of space that happens in a simple linear array queue.",
+    "realTimeExample": "In a computer lab, many students send documents to one printer. The printer prints the first submitted document first, then the next, exactly in the order of arrival - the print queue.",
+    "applications": [
+      "CPU and disk scheduling in operating systems",
+      "Printer spooling and request handling in servers",
+      "Breadth-first search in graphs and trees",
+      "Buffers (keyboard buffer, streaming, network packets)"
+    ],
+    "advantages": [
+      "Fair first-come first-served processing",
+      "Enqueue, dequeue and peek are O(1)",
+      "Circular array reuses empty slots, so no space is wasted"
+    ],
+    "disadvantages": [
+      "Fixed capacity - overflow when the array is full",
+      "Only front and rear are accessible; searching takes O(n)",
+      "Circular index logic is slightly harder to understand"
+    ],
+    "aim": "To write a C program using the Queue ADT (circular array) to implement Enqueue, Dequeue, Peek and Display operations for a print-job queue.",
+    "algorithm": [
+      "Start. Declare queue[MAX][50] (MAX = 5) and set front = 0, size = 0.",
+      "Display the menu and read the choice.",
+      "ENQUEUE: if size == MAX, display 'Queue Full'; otherwise rear = (front + size) % MAX, copy the job name to queue[rear] and increment size.",
+      "DEQUEUE: if size == 0, display 'Queue Empty'; otherwise display the job at queue[front], set front = (front + 1) % MAX and decrement size.",
+      "PEEK: if size == 0, display 'Queue is empty'; otherwise display queue[front].",
+      "DISPLAY: for i = 0 to size - 1, print queue[(front + i) % MAX].",
+      "Repeat until the choice is 5 (Exit).",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <string.h>\n#define MAX 5\nchar queue[MAX][50];\nint front = 0, size = 0;\nvoid enqueue(char job[]) {\n    if (size == MAX) {\n        printf(\"Queue Full! Cannot add job '%s'\\n\", job);\n        return;\n    }\n    int rear = (front + size) % MAX;\n    strcpy(queue[rear], job);\n    size++;\n    printf(\"Job '%s' added to the print queue\\n\", job);\n}\nvoid dequeue() {\n    if (size == 0) {\n        printf(\"Queue Empty! No jobs to print\\n\");\n        return;\n    }\n    printf(\"Printing job '%s' ... done (removed from queue)\\n\", queue[front]);\n    front = (front + 1) % MAX;\n    size--;\n}\nvoid peek() {\n    if (size == 0)\n        printf(\"Queue is empty\\n\");\n    else\n        printf(\"Next job to print: %s\\n\", queue[front]);\n}\nvoid display() {\n    int i;\n    if (size == 0) {\n        printf(\"Queue is empty\\n\");\n        return;\n    }\n    printf(\"Print queue (front to rear): \");\n    for (i = 0; i < size; i++)\n        printf(\"%s \", queue[(front + i) % MAX]);\n    printf(\"\\n\");\n}\nint main() {\n    int choice;\n    char job[50];\n    while (1) {\n        printf(\"\\n--- PRINT QUEUE MENU ---\\n\");\n        printf(\"1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\\n\");\n        printf(\"Enter your choice: \");\n        if (scanf(\"%d\", &choice) != 1) break;\n        switch (choice) {\n            case 1: printf(\"Enter document name: \");\n                    scanf(\"%49s\", job);\n                    enqueue(job);\n                    break;\n            case 2:\n                    dequeue();\n                    break;\n            case 3:\n                    peek();\n                    break;\n            case 4:\n                    display();\n                    break;\n            case 5: printf(\"Exiting...\\n\");\n                    return 0;\n            default: printf(\"Invalid choice\\n\");\n        }\n    }\n    return 0;\n}",
+    "sampleOutput": "--- PRINT QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter document name: report.doc\nJob 'report.doc' added to the print queue\n--- PRINT QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter document name: notes.pdf\nJob 'notes.pdf' added to the print queue\n--- PRINT QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter document name: photo.png\nJob 'photo.png' added to the print queue\n--- PRINT QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 4\nPrint queue (front to rear): report.doc notes.pdf photo.png \n--- PRINT QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nNext job to print: report.doc\n--- PRINT QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nPrinting job 'report.doc' ... done (removed from queue)\n--- PRINT QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nNext job to print: notes.pdf\n--- PRINT QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nPrinting job 'notes.pdf' ... done (removed from queue)\n--- PRINT QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 4\nPrint queue (front to rear): photo.png \n--- PRINT QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nPrinting job 'photo.png' ... done (removed from queue)\n--- PRINT QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nQueue Empty! No jobs to print\n--- PRINT QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nQueue is empty\n--- PRINT QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 5\nExiting...",
+    "result": "The program was compiled and executed. The jobs report.doc, notes.pdf and photo.png were added and printed strictly in the order of submission (FIFO); 'Queue Empty' was shown when no jobs remained. Thus the print-job Queue ADT was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "Why use a circular array instead of a simple linear array for a Queue?", "a": "In a linear array, freed slots before 'front' cannot be reused; a circular array wraps around using modulo (%) to reuse those slots."},
+      {"q": "How is the rear index calculated in this program?", "a": "rear = (front + size) % MAX."},
+      {"q": "Why is scanf(\"%49s\", job) used instead of scanf(\"%s\", job)?", "a": "To prevent buffer overflow by limiting input to 49 characters plus the null terminator in a 50-byte array."},
+      {"q": "What is FIFO?", "a": "First In, First Out — the earliest added print job is printed and removed first."},
+      {"q": "How are Queue Full and Queue Empty detected here?", "a": "Queue Full is checked using size == MAX, and Queue Empty is checked using size == 0."}
+    ]
+  },
+  {
+    "id": "Q4A",
+    "questionNumber": "Q4 (A)",
+    "title": "Queue ADT using Array",
+    "category": "Stack & Queue",
+    "originalQuestion": "Write a C program to implement Queue ADT operations using Array.",
+    "logic": "Circular array queue (front, size). Enqueue at rear, Dequeue from front, check overflow and underflow. FIFO order.",
+    "complexity": "Enqueue/Dequeue/Peek O(1)",
+    "keywords": ["queue", "adt", "array", "circular", "fifo", "enqueue", "dequeue", "q4a", "q4 a"],
+    "definition": "A Queue is a linear data structure that follows the FIFO (First In, First Out) principle. Elements are inserted at the rear (enqueue) and removed from the front (dequeue). In the circular-array implementation the index wraps around using the modulus operator, so freed positions at the front are reused.",
+    "whyWeNeedIt": "Whenever things must be served in the order of arrival - print jobs, customers, network packets - a queue gives fairness. The circular form avoids the wastage of space that happens in a simple linear array queue.",
+    "realTimeExample": "People standing in line at a bank counter or ticket window: a new person joins at the rear of the line and the person at the front is served first.",
+    "applications": [
+      "CPU and disk scheduling in operating systems",
+      "Printer spooling and request handling in servers",
+      "Breadth-first search in graphs and trees",
+      "Buffers (keyboard buffer, streaming, network packets)"
+    ],
+    "advantages": [
+      "Fair first-come first-served processing",
+      "Enqueue, dequeue and peek are O(1)",
+      "Circular array reuses empty slots, so no space is wasted"
+    ],
+    "disadvantages": [
+      "Fixed capacity - overflow when the array is full",
+      "Only front and rear are accessible; searching takes O(n)",
+      "Circular index logic is slightly harder to understand"
+    ],
+    "aim": "To write a C program to implement the Queue ADT operations (Enqueue, Dequeue, Peek and Display) using a circular array.",
+    "algorithm": [
+      "Start. Declare queue[MAX] (MAX = 5) and set front = 0, size = 0.",
+      "Display the menu and read the choice.",
+      "ENQUEUE: if size == MAX, display 'Queue Overflow'; otherwise store x at queue[(front + size) % MAX] and increment size.",
+      "DEQUEUE: if size == 0, display 'Queue Underflow'; otherwise display queue[front], set front = (front + 1) % MAX and decrement size.",
+      "PEEK: if size == 0, display 'Queue is empty'; otherwise display queue[front].",
+      "DISPLAY: for i = 0 to size - 1, print queue[(front + i) % MAX].",
+      "Repeat until the choice is 5 (Exit).",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\n#define MAX 5\nint queue[MAX];\nint front = 0, size = 0;\nvoid enqueue(int x) {\n    if (size == MAX) {\n        printf(\"Queue Overflow! Cannot insert %d\\n\", x);\n        return;\n    }\n    queue[(front + size) % MAX] = x;\n    size++;\n    printf(\"%d inserted into the queue\\n\", x);\n}\nvoid dequeue() {\n    if (size == 0) {\n        printf(\"Queue Underflow! Queue is empty\\n\");\n        return;\n    }\n    printf(\"%d deleted from the queue\\n\", queue[front]);\n    front = (front + 1) % MAX;\n    size--;\n}\nvoid peek() {\n    if (size == 0)\n        printf(\"Queue is empty\\n\");\n    else\n        printf(\"Front element is %d\\n\", queue[front]);\n}\nvoid display() {\n    int i;\n    if (size == 0) {\n        printf(\"Queue is empty\\n\");\n        return;\n    }\n    printf(\"Queue elements (front to rear): \");\n    for (i = 0; i < size; i++)\n        printf(\"%d \", queue[(front + i) % MAX]);\n    printf(\"\\n\");\n}\nint main() {\n    int choice, x;\n    while (1) {\n        printf(\"\\n--- QUEUE MENU ---\\n\");\n        printf(\"1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\\n\");\n        printf(\"Enter your choice: \");\n        if (scanf(\"%d\", &choice) != 1) break;\n        switch (choice) {\n            case 1: printf(\"Enter value to insert: \");\n                    scanf(\"%d\", &x);\n                    enqueue(x);\n                    break;\n            case 2:\n                    dequeue();\n                    break;\n            case 3:\n                    peek();\n                    break;\n            case 4:\n                    display();\n                    break;\n            case 5: printf(\"Exiting...\\n\");\n                    return 0;\n            default: printf(\"Invalid choice\\n\");\n        }\n    }\n    return 0;\n}",
+    "sampleOutput": "--- QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter value to insert: 10\n10 inserted into the queue\n--- QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter value to insert: 20\n20 inserted into the queue\n--- QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter value to insert: 30\n30 inserted into the queue\n--- QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 4\nQueue elements (front to rear): 10 20 30 \n--- QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nFront element is 10\n--- QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\n10 deleted from the queue\n--- QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 4\nQueue elements (front to rear): 20 30 \n--- QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\n20 deleted from the queue\n--- QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\n30 deleted from the queue\n--- QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nQueue Underflow! Queue is empty\n--- QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nQueue is empty\n--- QUEUE MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 5\nExiting...",
+    "result": "The program was compiled and executed. After inserting 10, 20 and 30, Peek showed 10 and the elements were deleted in the order 10, 20, 30 (FIFO); Queue Underflow was reported for an empty queue. Thus the Queue ADT using an array was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "Which ends of a Queue are used for insertion and deletion?", "a": "Insertion (Enqueue) happens at the rear, and deletion (Dequeue) happens at the front."},
+      {"q": "What is the time complexity of Enqueue, Dequeue, and Peek?", "a": "O(1) constant time for all three."},
+      {"q": "What is the time complexity of Display in a Queue?", "a": "O(n) because it traverses all 'size' elements currently in the queue."},
+      {"q": "Which graph traversal algorithm uses a Queue?", "a": "Breadth-First Search (BFS) uses a Queue."},
+      {"q": "How does front move during Dequeue in a circular queue?", "a": "front = (front + 1) % MAX."}
+    ]
+  },
+  {
+    "id": "Q4B",
+    "questionNumber": "Q4 (B)",
+    "title": "Stack ADT (Browser History) using Array",
+    "category": "Stack & Queue",
+    "originalQuestion": "A web browser maintains the recently visited web pages, where the last visited page is accessed first when the user clicks the Back button. Develop a C program using Stack ADT to perform Push, Pop, Peek, and Display operations.",
+    "logic": "Array-based stack of page names. Visiting a page = Push, Back button = Pop (last visited page leaves first), Peek shows the current page. LIFO order.",
+    "complexity": "Push/Pop/Peek O(1)",
+    "keywords": ["stack", "browser history", "array", "lifo", "push", "pop", "back button", "q4b", "q4 b"],
+    "definition": "A Stack is a linear data structure that follows the LIFO (Last In, First Out) principle. Insertion (push) and deletion (pop) take place only at one end called the top. When it is implemented with an array, a variable 'top' (initially -1) tracks the position of the last inserted element, and the array size gives the maximum capacity.",
+    "whyWeNeedIt": "Many problems need the most recent item to be handled first - undoing actions, returning from function calls, matching brackets, going back in a browser. A stack provides this behaviour with O(1) operations and very simple code.",
+    "realTimeExample": "A web browser keeps the pages you visited. When you click the Back button, the most recently visited page is closed first and the page visited before it is shown again - Visit is Push, Back is Pop.",
+    "applications": [
+      "Function call management (call stack) and recursion",
+      "Undo / Redo in editors and the browser Back button",
+      "Expression evaluation and infix to postfix conversion",
+      "Balanced parentheses checking and depth-first search"
+    ],
+    "advantages": [
+      "Push, pop and peek are all O(1)",
+      "Simple to implement using an array",
+      "Contiguous memory gives fast access"
+    ],
+    "disadvantages": [
+      "Fixed size - stack overflow when the array is full",
+      "Unused array space is wasted if the stack stays small",
+      "Only the top element is accessible; no random access or searching"
+    ],
+    "aim": "To write a C program using the Stack ADT (array) to implement Push, Pop, Peek and Display operations for browser history.",
+    "algorithm": [
+      "Start. Declare history[MAX][100] (MAX = 5) and set top = -1.",
+      "Display the menu (Visit, Back, Peek, Display, Exit) and read the choice.",
+      "PUSH (visit): if top == MAX - 1, display 'History Full'; otherwise increment top and copy the web page name into history[top].",
+      "POP (back): if top == -1, display 'No pages in history'; otherwise display history[top] as left and decrement top; then show history[top] as the current page or 'History is empty'.",
+      "PEEK: display history[top] as the current page, or a message if there is none.",
+      "DISPLAY: print the pages from top down to 0 (most recent first).",
+      "Repeat until the choice is 5 (Exit).",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <string.h>\n#define MAX 5\nchar history[MAX][100];\nint top = -1;\nvoid push(char url[]) {\n    if (top == MAX - 1) {\n        printf(\"History Full! Cannot visit '%s'\\n\", url);\n        return;\n    }\n    strcpy(history[++top], url);\n    printf(\"Visited: %s\\n\", url);\n}\nvoid pop() {\n    if (top == -1) {\n        printf(\"No pages in history. Cannot go back\\n\");\n        return;\n    }\n    printf(\"Back button: leaving '%s'\\n\", history[top--]);\n    if (top >= 0)\n        printf(\"Now showing: %s\\n\", history[top]);\n    else\n        printf(\"History is now empty\\n\");\n}\nvoid peek() {\n    if (top == -1)\n        printf(\"No page is currently open\\n\");\n    else\n        printf(\"Current page: %s\\n\", history[top]);\n}\nvoid display() {\n    int i;\n    if (top == -1) {\n        printf(\"History is empty\\n\");\n        return;\n    }\n    printf(\"History (most recent first):\\n\");\n    for (i = top; i >= 0; i--)\n        printf(\"  %s\\n\", history[i]);\n}\nint main() {\n    int choice;\n    char url[100];\n    while (1) {\n        printf(\"\\n--- BROWSER HISTORY MENU ---\\n\");\n        printf(\"1.Push(Visit) 2.Pop(Back) 3.Peek 4.Display 5.Exit\\n\");\n        printf(\"Enter your choice: \");\n        if (scanf(\"%d\", &choice) != 1) break;\n        switch (choice) {\n            case 1: printf(\"Enter web page: \");\n                    scanf(\"%99s\", url);\n                    push(url);\n                    break;\n            case 2:\n                    pop();\n                    break;\n            case 3:\n                    peek();\n                    break;\n            case 4:\n                    display();\n                    break;\n            case 5: printf(\"Exiting...\\n\");\n                    return 0;\n            default: printf(\"Invalid choice\\n\");\n        }\n    }\n    return 0;\n}",
+    "sampleOutput": "--- BROWSER HISTORY MENU ---\n1.Push(Visit) 2.Pop(Back) 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter web page: google.com\nVisited: google.com\n--- BROWSER HISTORY MENU ---\n1.Push(Visit) 2.Pop(Back) 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter web page: github.com\nVisited: github.com\n--- BROWSER HISTORY MENU ---\n1.Push(Visit) 2.Pop(Back) 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter web page: youtube.com\nVisited: youtube.com\n--- BROWSER HISTORY MENU ---\n1.Push(Visit) 2.Pop(Back) 3.Peek 4.Display 5.Exit\nEnter your choice: 4\nHistory (most recent first):\n  youtube.com\n  github.com\n  google.com\n--- BROWSER HISTORY MENU ---\n1.Push(Visit) 2.Pop(Back) 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nCurrent page: youtube.com\n--- BROWSER HISTORY MENU ---\n1.Push(Visit) 2.Pop(Back) 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nBack button: leaving 'youtube.com'\nNow showing: github.com\n--- BROWSER HISTORY MENU ---\n1.Push(Visit) 2.Pop(Back) 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nCurrent page: github.com\n--- BROWSER HISTORY MENU ---\n1.Push(Visit) 2.Pop(Back) 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nBack button: leaving 'github.com'\nNow showing: google.com\n--- BROWSER HISTORY MENU ---\n1.Push(Visit) 2.Pop(Back) 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nBack button: leaving 'google.com'\nHistory is now empty\n--- BROWSER HISTORY MENU ---\n1.Push(Visit) 2.Pop(Back) 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nNo pages in history. Cannot go back\n--- BROWSER HISTORY MENU ---\n1.Push(Visit) 2.Pop(Back) 3.Peek 4.Display 5.Exit\nEnter your choice: 5\nExiting...",
+    "result": "The program was compiled and executed. google.com, github.com and youtube.com were visited; the Back button returned in the order youtube.com, github.com, google.com (LIFO) and a message was shown when no history was left. Thus the browser-history Stack ADT was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "Why is a Stack suitable for implementing browser Back history?", "a": "Because the last visited page must be left/accessed first when clicking Back, which matches LIFO."},
+      {"q": "What does history[MAX][100] represent?", "a": "A 2D char array storing up to MAX (5) URLs, each up to 99 characters plus null terminator."},
+      {"q": "Which header file provides strcpy()?", "a": "<string.h>."},
+      {"q": "What happens in pop() if top becomes -1 after decrementing?", "a": "It prints 'History is now empty' instead of accessing history[-1]."},
+      {"q": "How would a browser also support a Forward button?", "a": "By using a second stack to store popped pages when going Back."}
+    ]
+  },
+  {
+    "id": "Q5A",
+    "questionNumber": "Q5 (A)",
+    "title": "Singly Linked List - Insertion and Deletion",
+    "category": "Linked List",
+    "originalQuestion": "Write a C program to implement insertion and deletion operations on single Linked List.",
+    "logic": "Singly linked list with head pointer. Insertion: create node, relink next pointers (begin / end / position). Deletion: unlink the node, then free() it.",
+    "complexity": "Begin O(1); End/Position O(n)",
+    "keywords": ["singly linked list", "sll", "insertion", "deletion", "node", "malloc", "free", "q5a", "q5 a"],
+    "definition": "A Singly Linked List (SLL) is a dynamic linear data structure made of nodes. Each node stores data and a pointer to the next node; the first node is referenced by 'head' and the last node points to NULL. Insertion creates a new node and re-links the next pointers; deletion un-links a node and frees its memory.",
+    "whyWeNeedIt": "Arrays have a fixed size and inserting or deleting in the middle needs shifting of elements. A linked list grows and shrinks at run time and an insertion or deletion needs only pointer changes, with no shifting.",
+    "realTimeExample": "A train is made of coaches joined one after another. A coach can be attached at the front, at the end or in the middle, and a coach can be removed from any place - only the couplings (links) change; no other coach has to be moved.",
+    "applications": [
+      "Dynamic memory allocation and free-lists",
+      "Implementing stacks, queues and hash-table chaining",
+      "Music or video playlists, polynomial representation",
+      "Adjacency lists of graphs"
+    ],
+    "advantages": [
+      "Size is dynamic - no need to know it in advance",
+      "Insertion/deletion at the beginning is O(1) with no shifting",
+      "Memory is used only when a node is needed"
+    ],
+    "disadvantages": [
+      "No random access - reaching the k-th node needs O(k) traversal",
+      "Extra memory is needed for the next pointer in each node",
+      "Cannot be traversed backward; end insertion/deletion needs O(n)"
+    ],
+    "aim": "To write a C program to implement insertion (beginning, end, position) and deletion (beginning, end, position) operations on a Singly Linked List.",
+    "algorithm": [
+      "Start. Define a node with data and next, and set head = NULL.",
+      "Display the menu and read the choice.",
+      "INSERT BEGIN: create a node n; set n->next = head and head = n.",
+      "INSERT END: create node n; if head is NULL set head = n; otherwise move t to the last node and set t->next = n.",
+      "INSERT POSITION: if pos < 1 report invalid; if pos == 1 insert at the beginning; otherwise move t to the (pos - 1)th node (invalid if NULL), then set n->next = t->next and t->next = n.",
+      "DELETE BEGIN: if head is NULL report empty; otherwise set t = head, head = head->next and free(t).",
+      "DELETE END: if empty report; if only one node free it and set head = NULL; otherwise move t to the last node keeping prev, set prev->next = NULL and free(t).",
+      "DELETE POSITION: validate pos; if pos == 1 delete the first node; otherwise move to the pos-th node keeping prev, set prev->next = t->next and free(t).",
+      "DISPLAY: traverse from head to NULL printing the data.",
+      "Repeat until the choice is 8 (Exit). Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *next;\n};\nstruct Node *head = NULL;\nstruct Node *createNode(int x) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    n->data = x;\n    n->next = NULL;\n    return n;\n}\nvoid insertBegin(int x) {\n    struct Node *n = createNode(x);\n    n->next = head;\n    head = n;\n    printf(\"%d inserted at the beginning\\n\", x);\n}\nvoid insertEnd(int x) {\n    struct Node *n = createNode(x), *t = head;\n    if (head == NULL) head = n;\n    else {\n        while (t->next != NULL) t = t->next;\n        t->next = n;\n    }\n    printf(\"%d inserted at the end\\n\", x);\n}\nvoid insertPos(int x, int pos) {\n    struct Node *n, *t = head;\n    int i;\n    if (pos < 1) {\n        printf(\"Invalid position\\n\");\n        return;\n    }\n    if (pos == 1) {\n        insertBegin(x);\n        return;\n    }\n    for (i = 1; i < pos - 1 && t != NULL; i++) t = t->next;\n    if (t == NULL) {\n        printf(\"Invalid position\\n\");\n        return;\n    }\n    n = createNode(x);\n    n->next = t->next;\n    t->next = n;\n    printf(\"%d inserted at position %d\\n\", x, pos);\n}\nvoid deleteBegin() {\n    struct Node *t = head;\n    if (head == NULL) {\n        printf(\"List is empty\\n\");\n        return;\n    }\n    head = head->next;\n    printf(\"%d deleted from the beginning\\n\", t->data);\n    free(t);\n}\nvoid deleteEnd() {\n    struct Node *t = head, *prev = NULL;\n    if (head == NULL) {\n        printf(\"List is empty\\n\");\n        return;\n    }\n    if (head->next == NULL) {\n        printf(\"%d deleted from the end\\n\", head->data);\n        free(head);\n        head = NULL;\n        return;\n    }\n    while (t->next != NULL) {\n        prev = t;\n        t = t->next;\n    }\n    prev->next = NULL;\n    printf(\"%d deleted from the end\\n\", t->data);\n    free(t);\n}\nvoid deletePos(int pos) {\n    struct Node *t = head, *prev = NULL;\n    int i;\n    if (head == NULL) {\n        printf(\"List is empty\\n\");\n        return;\n    }\n    if (pos < 1) {\n        printf(\"Invalid position\\n\");\n        return;\n    }\n    if (pos == 1) {\n        deleteBegin();\n        return;\n    }\n    for (i = 1; i < pos && t != NULL; i++) {\n        prev = t;\n        t = t->next;\n    }\n    if (t == NULL) {\n        printf(\"Invalid position\\n\");\n        return;\n    }\n    prev->next = t->next;\n    printf(\"%d deleted from position %d\\n\", t->data, pos);\n    free(t);\n}\nvoid display() {\n    struct Node *t = head;\n    if (head == NULL) {\n        printf(\"List is empty\\n\");\n        return;\n    }\n    printf(\"List: \");\n    while (t != NULL) {\n        printf(\"%d -> \", t->data);\n        t = t->next;\n    }\n    printf(\"NULL\\n\");\n}\nint main() {\n    int choice, x, pos;\n    while (1) {\n        printf(\"\\n--- SINGLY LINKED LIST MENU ---\\n\");\n        printf(\"1.Insert Begin 2.Insert End 3.Insert Position\\n\");\n        printf(\"4.Delete Begin 5.Delete End 6.Delete Position\\n\");\n        printf(\"7.Display 8.Exit\\n\");\n        printf(\"Enter your choice: \");\n        if (scanf(\"%d\", &choice) != 1) break;\n        switch (choice) {\n            case 1:\n                printf(\"Enter value: \");\n                scanf(\"%d\", &x);\n                insertBegin(x);\n                break;\n            case 2:\n                printf(\"Enter value: \");\n                scanf(\"%d\", &x);\n                insertEnd(x);\n                break;\n            case 3:\n                printf(\"Enter value and position: \");\n                scanf(\"%d %d\", &x, &pos);\n                insertPos(x, pos);\n                break;\n            case 4:\n                deleteBegin();\n                break;\n            case 5:\n                deleteEnd();\n                break;\n            case 6:\n                printf(\"Enter position: \");\n                scanf(\"%d\", &pos);\n                deletePos(pos);\n                break;\n            case 7:\n                display();\n                break;\n            case 8:\n                printf(\"Exiting...\\n\");\n                return 0;\n            default: printf(\"Invalid choice\\n\");\n        }\n    }\n    return 0;\n}",
+    "sampleOutput": "--- SINGLY LINKED LIST MENU ---\n1.Insert Begin 2.Insert End 3.Insert Position\n4.Delete Begin 5.Delete End 6.Delete Position\n7.Display 8.Exit\nEnter your choice: 2\nEnter value: 10\n10 inserted at the end\n--- SINGLY LINKED LIST MENU ---\n1.Insert Begin 2.Insert End 3.Insert Position\n4.Delete Begin 5.Delete End 6.Delete Position\n7.Display 8.Exit\nEnter your choice: 2\nEnter value: 20\n20 inserted at the end\n--- SINGLY LINKED LIST MENU ---\n1.Insert Begin 2.Insert End 3.Insert Position\n4.Delete Begin 5.Delete End 6.Delete Position\n7.Display 8.Exit\nEnter your choice: 2\nEnter value: 30\n30 inserted at the end\n--- SINGLY LINKED LIST MENU ---\n1.Insert Begin 2.Insert End 3.Insert Position\n4.Delete Begin 5.Delete End 6.Delete Position\n7.Display 8.Exit\nEnter your choice: 1\nEnter value: 5\n5 inserted at the beginning\n--- SINGLY LINKED LIST MENU ---\n1.Insert Begin 2.Insert End 3.Insert Position\n4.Delete Begin 5.Delete End 6.Delete Position\n7.Display 8.Exit\nEnter your choice: 7\nList: 5 -> 10 -> 20 -> 30 -> NULL\n--- SINGLY LINKED LIST MENU ---\n1.Insert Begin 2.Insert End 3.Insert Position\n4.Delete Begin 5.Delete End 6.Delete Position\n7.Display 8.Exit\nEnter your choice: 3\nEnter value and position: 15 3\n15 inserted at position 3\n--- SINGLY LINKED LIST MENU ---\n1.Insert Begin 2.Insert End 3.Insert Position\n4.Delete Begin 5.Delete End 6.Delete Position\n7.Display 8.Exit\nEnter your choice: 7\nList: 5 -> 10 -> 15 -> 20 -> 30 -> NULL\n--- SINGLY LINKED LIST MENU ---\n1.Insert Begin 2.Insert End 3.Insert Position\n4.Delete Begin 5.Delete End 6.Delete Position\n7.Display 8.Exit\nEnter your choice: 4\n5 deleted from the beginning\n--- SINGLY LINKED LIST MENU ---\n1.Insert Begin 2.Insert End 3.Insert Position\n4.Delete Begin 5.Delete End 6.Delete Position\n7.Display 8.Exit\nEnter your choice: 5\n30 deleted from the end\n--- SINGLY LINKED LIST MENU ---\n1.Insert Begin 2.Insert End 3.Insert Position\n4.Delete Begin 5.Delete End 6.Delete Position\n7.Display 8.Exit\nEnter your choice: 6\nEnter position: 2\n15 deleted from position 2\n--- SINGLY LINKED LIST MENU ---\n1.Insert Begin 2.Insert End 3.Insert Position\n4.Delete Begin 5.Delete End 6.Delete Position\n7.Display 8.Exit\nEnter your choice: 7\nList: 10 -> 20 -> NULL\n--- SINGLY LINKED LIST MENU ---\n1.Insert Begin 2.Insert End 3.Insert Position\n4.Delete Begin 5.Delete End 6.Delete Position\n7.Display 8.Exit\nEnter your choice: 8\nExiting...",
+    "result": "The program was compiled and executed. Nodes 10, 20, 30 were inserted at the end and 5 at the beginning, 15 was inserted at position 3; after deleting the first node, the last node and the node at position 2, the final list was 10 -> 20 -> NULL. Thus insertion and deletion on a singly linked list were implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What is a self-referential structure in C?", "a": "A struct that contains a pointer to a structure of its own type, such as 'struct Node *next;'."},
+      {"q": "Why do we call free(t) during deletion?", "a": "To release dynamically allocated heap memory and prevent memory leaks."},
+      {"q": "What is the time complexity of inserting at the beginning vs the end (with only head)?", "a": "Beginning is O(1); end is O(n) because we must traverse to the last node."},
+      {"q": "Why does insertPos stop at the (pos - 1)th node?", "a": "Because we need to modify the 'next' pointer of the node just before 'pos' to point to the new node."},
+      {"q": "What happens if head->next == NULL in deleteEnd()?", "a": "It means there is only one node, so we free(head) and set head = NULL."}
+    ]
+  },
+  {
+    "id": "Q5B",
+    "questionNumber": "Q5 (B)",
+    "title": "SLL - Search Roll Number",
+    "category": "Linked List",
+    "originalQuestion": "A college maintains student records containing Roll Numbers in a Singly Linked List. Develop a C program to search for a given Roll Number in the linked list and display the position of the student if found; otherwise, display an appropriate message.",
+    "logic": "Build the list, then traverse from head with a position counter; compare each node's roll with the key and print the position on a match.",
+    "complexity": "Time O(n), Space O(1)",
+    "keywords": ["sll", "singly linked list", "search", "roll number", "traversal", "q5b", "q5 b"],
+    "definition": "Searching in a Singly Linked List means starting at the head node and moving node by node through the next pointers, comparing each node's data with the key, until the key is found (position is reported) or NULL is reached (key not present).",
+    "whyWeNeedIt": "Records stored in a linked list cannot be reached by index, so the list must be traversed. A search routine tells whether a particular record exists and where, which is the first step in updating or deleting it.",
+    "realTimeExample": "A college office keeps student roll numbers on a chain of cards. To find a student, the clerk starts at the first card and checks each next card until the roll number is found or the cards end, then reports the card's position.",
+    "applications": [
+      "Finding a student, employee or customer record in a dynamic list",
+      "Checking duplicates before insertion",
+      "Locating a node before deleting or modifying it",
+      "Look-up in chained hash-table buckets"
+    ],
+    "advantages": [
+      "Works on dynamic data of any size",
+      "No sorting is required",
+      "Needs only O(1) extra space"
+    ],
+    "disadvantages": [
+      "Time is O(n) - every node may be visited",
+      "Binary search cannot be used on a linked list",
+      "Poor cache performance because nodes are scattered in memory"
+    ],
+    "aim": "To write a C program to search for a given roll number in a Singly Linked List and display the position of the student if found; otherwise display an appropriate message.",
+    "algorithm": [
+      "Start. Define a node with roll and next; set head = NULL.",
+      "Read the number of students n and, for each roll number, insert a node at the end of the list.",
+      "Read the roll number to search (key). Set t = head and pos = 0.",
+      "Repeat while t != NULL: increment pos.",
+      "If t->roll == key, display 'found at position pos', set found = 1 and stop.",
+      "Otherwise move t = t->next.",
+      "If found = 0, display that the roll number is not found.",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int roll;\n    struct Node *next;\n};\nstruct Node *insertEnd(struct Node *head, int roll) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node)), *t = head;\n    n->roll = roll;\n    n->next = NULL;\n    if (head == NULL) return n;\n    while (t->next != NULL) t = t->next;\n    t->next = n;\n    return head;\n}\nint main() {\n    struct Node *head = NULL, *t;\n    int n, i, roll, key, pos = 0, found = 0;\n    printf(\"Enter number of students: \");\n    scanf(\"%d\", &n);\n    printf(\"Enter %d roll numbers: \", n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &roll);\n        head = insertEnd(head, roll);\n    }\n    printf(\"Enter roll number to search: \");\n    scanf(\"%d\", &key);\n    for (t = head; t != NULL; t = t->next) {\n        pos++;\n        if (t->roll == key) {\n            printf(\"Roll number %d found at position %d\\n\", key, pos);\n            found = 1;\n            break;\n        }\n    }\n    if (!found)\n        printf(\"Roll number %d not found in the list\\n\", key);\n    return 0;\n}",
+    "sampleOutput": "Enter number of students: 5\nEnter 5 roll numbers: 101 105 110 115 120\nEnter roll number to search: 115\nRoll number 115 found at position 4",
+    "result": "The program was compiled and executed. For the list 101 105 110 115 120 and key 115, the roll number was found at position 4. Thus searching a roll number in a singly linked list was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What is the time complexity of searching in a Singly Linked List?", "a": "O(n) in the worst and average cases, and O(1) if found at the head node."},
+      {"q": "Why does insertEnd return head?", "a": "When the list is initially empty (head == NULL), head must be updated to point to the newly created first node."},
+      {"q": "How do you move from one node to the next in a linked list?", "a": "By assigning t = t->next."},
+      {"q": "What indicates the end of a Singly Linked List?", "a": "A node whose next pointer is NULL."},
+      {"q": "Can we apply Binary Search on this linked list?", "a": "No, because a linked list lacks direct index access."}
+    ]
+  },
+  {
+    "id": "Q6A",
+    "questionNumber": "Q6 (A)",
+    "title": "SLL - Search and Count Nodes",
+    "category": "Linked List",
+    "originalQuestion": "Write a C program to implement Search operations and counting Nodes operation on Single Linked list.",
+    "logic": "Search: traverse with a position counter. Count: traverse the list and increment a counter at every node until NULL.",
+    "complexity": "Search O(n), Count O(n)",
+    "keywords": ["sll", "singly linked list", "search", "count nodes", "length", "q6a", "q6 a"],
+    "definition": "Search and Count are two basic traversal operations on a Singly Linked List. Search walks from head to NULL comparing data and noting the position of the first match; Count walks from head to NULL and increments a counter at every node, giving the length of the list.",
+    "whyWeNeedIt": "A linked list does not store its size, so the number of nodes must be found by traversal. Searching is needed to locate data. Both operations are the foundation for insertion at a position, deletion at a position and many other list algorithms.",
+    "realTimeExample": "Counting and finding coaches of a train: the inspector walks from the engine to the last coach, counting each coach, and notes the number of the coach where a particular passenger's seat is found.",
+    "applications": [
+      "Finding the length of a list before position-based operations",
+      "Locating an item inside a playlist, inventory list or log",
+      "Validating whether an element exists before processing it",
+      "Statistics such as the number of records stored"
+    ],
+    "advantages": [
+      "Simple pointer traversal; no extra memory needed",
+      "Works on dynamically changing lists",
+      "Counting does not need the list to be sorted"
+    ],
+    "disadvantages": [
+      "Both operations take O(n) time",
+      "Length is not stored, so it is recomputed on every call",
+      "Only forward traversal is possible"
+    ],
+    "aim": "To write a C program to implement the search operation and the counting-nodes operation on a Singly Linked List.",
+    "algorithm": [
+      "Start. Define a node with data and next; set head = NULL.",
+      "Display the menu (Insert, Search, Count Nodes, Display, Exit) and read the choice.",
+      "INSERT: create a node and attach it at the end of the list.",
+      "SEARCH: read the key; set t = head and pos = 1; while t != NULL, if t->data == key display 'found at position pos' and return; else t = t->next and pos++; finally display 'not found'.",
+      "COUNT: set c = 0 and t = head; while t != NULL increment c and move t = t->next; display c.",
+      "DISPLAY: traverse from head to NULL printing the data.",
+      "Repeat until the choice is 5 (Exit). Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *next;\n};\nstruct Node *head = NULL;\nvoid insertEnd(int x) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node)), *t = head;\n    n->data = x;\n    n->next = NULL;\n    if (head == NULL) head = n;\n    else {\n        while (t->next != NULL) t = t->next;\n        t->next = n;\n    }\n}\nvoid search(int key) {\n    struct Node *t = head;\n    int pos = 1;\n    while (t != NULL) {\n        if (t->data == key) {\n            printf(\"Element %d found at position %d\\n\", key, pos);\n            return;\n        }\n        t = t->next;\n        pos++;\n    }\n    printf(\"Element %d not found in the list\\n\", key);\n}\nint countNodes() {\n    int c = 0;\n    struct Node *t = head;\n    while (t != NULL) {\n        c++;\n        t = t->next;\n    }\n    return c;\n}\nvoid display() {\n    struct Node *t = head;\n    if (head == NULL) {\n        printf(\"List is empty\\n\");\n        return;\n    }\n    printf(\"List: \");\n    while (t != NULL) {\n        printf(\"%d -> \", t->data);\n        t = t->next;\n    }\n    printf(\"NULL\\n\");\n}\nint main() {\n    int choice, x;\n    while (1) {\n        printf(\"\\n--- LINKED LIST MENU ---\\n\");\n        printf(\"1.Insert 2.Search 3.Count Nodes 4.Display 5.Exit\\n\");\n        printf(\"Enter your choice: \");\n        if (scanf(\"%d\", &choice) != 1) break;\n        switch (choice) {\n            case 1:\n                printf(\"Enter value: \");\n                scanf(\"%d\", &x);\n                insertEnd(x);\n                break;\n            case 2:\n                printf(\"Enter value to search: \");\n                scanf(\"%d\", &x);\n                search(x);\n                break;\n            case 3:\n                printf(\"Total number of nodes = %d\\n\", countNodes());\n                break;\n            case 4:\n                display();\n                break;\n            case 5:\n                printf(\"Exiting...\\n\");\n                return 0;\n            default: printf(\"Invalid choice\\n\");\n        }\n    }\n    return 0;\n}",
+    "sampleOutput": "--- LINKED LIST MENU ---\n1.Insert 2.Search 3.Count Nodes 4.Display 5.Exit\nEnter your choice: 1\nEnter value: 10\n--- LINKED LIST MENU ---\n1.Insert 2.Search 3.Count Nodes 4.Display 5.Exit\nEnter your choice: 1\nEnter value: 20\n--- LINKED LIST MENU ---\n1.Insert 2.Search 3.Count Nodes 4.Display 5.Exit\nEnter your choice: 1\nEnter value: 30\n--- LINKED LIST MENU ---\n1.Insert 2.Search 3.Count Nodes 4.Display 5.Exit\nEnter your choice: 1\nEnter value: 40\n--- LINKED LIST MENU ---\n1.Insert 2.Search 3.Count Nodes 4.Display 5.Exit\nEnter your choice: 4\nList: 10 -> 20 -> 30 -> 40 -> NULL\n--- LINKED LIST MENU ---\n1.Insert 2.Search 3.Count Nodes 4.Display 5.Exit\nEnter your choice: 2\nEnter value to search: 30\nElement 30 found at position 3\n--- LINKED LIST MENU ---\n1.Insert 2.Search 3.Count Nodes 4.Display 5.Exit\nEnter your choice: 2\nEnter value to search: 99\nElement 99 not found in the list\n--- LINKED LIST MENU ---\n1.Insert 2.Search 3.Count Nodes 4.Display 5.Exit\nEnter your choice: 3\nTotal number of nodes = 4\n--- LINKED LIST MENU ---\n1.Insert 2.Search 3.Count Nodes 4.Display 5.Exit\nEnter your choice: 5\nExiting...",
+    "result": "The program was compiled and executed. For the list 10 -> 20 -> 30 -> 40, searching 30 gave position 3, searching 99 gave 'not found' and the node count was 4. Thus search and count operations on a singly linked list were implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What does countNodes() return when the list is empty?", "a": "It returns 0 because head is NULL and the while loop does not execute."},
+      {"q": "What is the space complexity of countNodes()?", "a": "O(1) constant extra space since only two local variables (c and t) are used."},
+      {"q": "How can counting nodes be made O(1)?", "a": "By maintaining a global 'count' variable incremented on every insertion and decremented on every deletion."},
+      {"q": "What happens if search() finds duplicate values?", "a": "It prints the position of the first matching occurrence and immediately returns."},
+      {"q": "Which header file declares malloc()?", "a": "<stdlib.h>."}
+    ]
+  },
+  {
+    "id": "Q6B",
+    "questionNumber": "Q6 (B)",
+    "title": "SLL - Student Records (Insert / Delete)",
+    "category": "Linked List",
+    "originalQuestion": "A college maintains student details such as Roll Number and Name, where student records need to be added or removed dynamically. Develop a C program using a Singly Linked List to perform Insertion, Deletion operation.",
+    "logic": "Each node stores roll and name. Insert adds at the end. Delete finds the node by roll number, relinks prev->next and frees it.",
+    "complexity": "Insert O(n), Delete O(n)",
+    "keywords": ["sll", "singly linked list", "student records", "roll number", "name", "insert", "delete", "q6b", "q6 b"],
+    "definition": "A linked list of records stores structured data (for example roll number and name) inside each node. Insertion adds a new record node (here at the end) and deletion searches the record by key, un-links its node from the list and frees the memory.",
+    "whyWeNeedIt": "Student, employee or customer data keeps changing - new records arrive and old ones leave. A linked list of records lets the program add or remove records at run time without reserving a fixed array size or shifting data.",
+    "realTimeExample": "The admission office of a college keeps a list of students. When a new student joins, his roll number and name are added to the list; when a student leaves, that record is removed - the list grows or shrinks as needed.",
+    "applications": [
+      "Student, employee and library record management",
+      "Dynamic databases of small size, e-commerce shopping carts",
+      "Contact lists and address books",
+      "Process lists in operating systems"
+    ],
+    "advantages": [
+      "Records can be added or removed at run time",
+      "No wastage of pre-allocated memory",
+      "Deletion needs only re-linking of pointers, no shifting"
+    ],
+    "disadvantages": [
+      "Searching a record needs O(n) traversal",
+      "Extra memory for the pointer in each record",
+      "Dynamic allocation must be freed carefully to avoid memory leaks"
+    ],
+    "aim": "To write a C program using a Singly Linked List to insert and delete student records containing a roll number and a name.",
+    "algorithm": [
+      "Start. Define a node (struct Student) with roll, name and next; set head = NULL.",
+      "Display the menu (Insert, Delete, Display, Exit) and read the choice.",
+      "INSERT: read roll and name, create a node with this data and attach it at the end of the list.",
+      "DELETE: read the roll number; if the list is empty report it; set t = head, prev = NULL; while t != NULL and t->roll != roll, set prev = t and t = t->next.",
+      "If t == NULL, display 'Roll number not found'.",
+      "Otherwise, if prev == NULL set head = t->next, else set prev->next = t->next; display the removed record and free(t).",
+      "DISPLAY: traverse the list and print each roll number and name.",
+      "Repeat until the choice is 4 (Exit). Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstruct Student {\n    int roll;\n    char name[50];\n    struct Student *next;\n};\nstruct Student *head = NULL;\nvoid insertStudent(int roll, char name[]) {\n    struct Student *t = head;\n    struct Student *n = (struct Student *)malloc(sizeof(struct Student));\n    n->roll = roll;\n    strcpy(n->name, name);\n    n->next = NULL;\n    if (head == NULL) head = n;\n    else {\n        while (t->next != NULL) t = t->next;\n        t->next = n;\n    }\n    printf(\"Student %d (%s) added\\n\", roll, name);\n}\nvoid deleteStudent(int roll) {\n    struct Student *t = head, *prev = NULL;\n    if (head == NULL) {\n        printf(\"List is empty\\n\");\n        return;\n    }\n    while (t != NULL && t->roll != roll) {\n        prev = t;\n        t = t->next;\n    }\n    if (t == NULL) {\n        printf(\"Roll number %d not found\\n\", roll);\n        return;\n    }\n    if (prev == NULL) head = t->next;\n    else prev->next = t->next;\n    printf(\"Student %d (%s) removed\\n\", t->roll, t->name);\n    free(t);\n}\nvoid display() {\n    struct Student *t = head;\n    if (head == NULL) {\n        printf(\"No student records\\n\");\n        return;\n    }\n    printf(\"Roll No   Name\\n\");\n    printf(\"-----------------\\n\");\n    while (t != NULL) {\n        printf(\"%-9d %s\\n\", t->roll, t->name);\n        t = t->next;\n    }\n}\nint main() {\n    int choice, roll;\n    char name[50];\n    while (1) {\n        printf(\"\\n--- STUDENT RECORDS MENU ---\\n\");\n        printf(\"1.Insert 2.Delete 3.Display 4.Exit\\n\");\n        printf(\"Enter your choice: \");\n        if (scanf(\"%d\", &choice) != 1) break;\n        switch (choice) {\n            case 1: printf(\"Enter roll number and name: \");\n                    scanf(\"%d %49s\", &roll, name);\n                    insertStudent(roll, name);\n                    break;\n            case 2: printf(\"Enter roll number to delete: \");\n                    scanf(\"%d\", &roll);\n                    deleteStudent(roll);\n                    break;\n            case 3:\n                    display();\n                    break;\n            case 4:\n                    printf(\"Exiting...\\n\");\n                    return 0;\n            default: printf(\"Invalid choice\\n\");\n        }\n    }\n    return 0;\n}",
+    "sampleOutput": "--- STUDENT RECORDS MENU ---\n1.Insert 2.Delete 3.Display 4.Exit\nEnter your choice: 1\nEnter roll number and name: 101 Arun\nStudent 101 (Arun) added\n--- STUDENT RECORDS MENU ---\n1.Insert 2.Delete 3.Display 4.Exit\nEnter your choice: 1\nEnter roll number and name: 102 Bala\nStudent 102 (Bala) added\n--- STUDENT RECORDS MENU ---\n1.Insert 2.Delete 3.Display 4.Exit\nEnter your choice: 1\nEnter roll number and name: 103 Chitra\nStudent 103 (Chitra) added\n--- STUDENT RECORDS MENU ---\n1.Insert 2.Delete 3.Display 4.Exit\nEnter your choice: 3\nRoll No   Name\n-----------------\n101       Arun\n102       Bala\n103       Chitra\n--- STUDENT RECORDS MENU ---\n1.Insert 2.Delete 3.Display 4.Exit\nEnter your choice: 2\nEnter roll number to delete: 102\nStudent 102 (Bala) removed\n--- STUDENT RECORDS MENU ---\n1.Insert 2.Delete 3.Display 4.Exit\nEnter your choice: 3\nRoll No   Name\n-----------------\n101       Arun\n103       Chitra\n--- STUDENT RECORDS MENU ---\n1.Insert 2.Delete 3.Display 4.Exit\nEnter your choice: 2\nEnter roll number to delete: 999\nRoll number 999 not found\n--- STUDENT RECORDS MENU ---\n1.Insert 2.Delete 3.Display 4.Exit\nEnter your choice: 4\nExiting...",
+    "result": "The program was compiled and executed. The records 101 Arun, 102 Bala and 103 Chitra were added; record 102 was removed leaving 101 and 103; deleting roll number 999 displayed 'not found'. Thus insertion and deletion of student records using a singly linked list were implemented successfully.",
+    "vivaQuestions": [
+      {"q": "Why do we need a 'prev' pointer in deleteStudent()?", "a": "To update prev->next = t->next so the list remains connected after unlinking node t."},
+      {"q": "What does prev == NULL mean when deleting a node?", "a": "It means the node to be deleted is the first (head) node, so head must be updated to t->next."},
+      {"q": "Why is %-9d used in printf(\"%-9d %s\\n\", ...)?", "a": "It left-aligns the roll number within a 9-character column for neat tabular formatting."},
+      {"q": "How is memory allocated for each struct Student node?", "a": "Using malloc(sizeof(struct Student))."},
+      {"q": "What is the time complexity of deleting a student by roll number?", "a": "O(n) in the worst case because we may have to traverse the entire list to find the roll number."}
+    ]
+  },
+  {
+    "id": "Q7A",
+    "questionNumber": "Q7 (A)",
+    "title": "Stack ADT using Singly Linked List",
+    "category": "Stack & Queue",
+    "originalQuestion": "Write a C program to implement Stack ADT operations using Single Linked List.",
+    "logic": "Top points to the head node. Push: new node's next = top, then top = new node. Pop: move top to top->next and free the old node. No overflow limit.",
+    "complexity": "Push/Pop/Peek O(1)",
+    "keywords": ["stack", "adt", "singly linked list", "linked list", "push", "pop", "peek", "q7a", "q7 a"],
+    "definition": "A Stack using a Singly Linked List keeps the LIFO rule by treating the head of the list as the top of the stack. Push inserts a new node at the head and pop removes the head node, so both operations take place at one end only.",
+    "whyWeNeedIt": "An array stack has a fixed capacity and overflows. With a linked list the stack can grow as long as memory is available, and no space is reserved in advance.",
+    "realTimeExample": "A pile of files in an office tray that has no fixed limit: a new file is placed on top and the file on top is taken first. The pile can grow as long as there is space on the table.",
+    "applications": [
+      "Undo / Redo features and browser history",
+      "Function call management and recursion removal",
+      "Expression evaluation and syntax parsing",
+      "Backtracking problems such as maze solving"
+    ],
+    "advantages": [
+      "No fixed size - there is no overflow until memory ends",
+      "Push and pop are O(1)",
+      "Memory is allocated only when needed"
+    ],
+    "disadvantages": [
+      "Extra memory for the next pointer of every node",
+      "Dynamic allocation is slower than array access",
+      "Memory leaks are possible if nodes are not freed"
+    ],
+    "aim": "To write a C program to implement the Stack ADT operations (Push, Pop, Peek and Display) using a Singly Linked List.",
+    "algorithm": [
+      "Start. Define a node with data and next; set top = NULL.",
+      "Display the menu and read the choice.",
+      "PUSH: create a node n; set n->data = x, n->next = top and top = n.",
+      "POP: if top == NULL, display 'Stack Underflow'; otherwise set t = top, display t->data, set top = top->next and free(t).",
+      "PEEK: if top == NULL display 'Stack is empty'; otherwise display top->data.",
+      "DISPLAY: traverse from top to NULL printing the data.",
+      "Repeat until the choice is 5 (Exit). Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *next;\n};\nstruct Node *top = NULL;\nvoid push(int x) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    n->data = x;\n    n->next = top;\n    top = n;\n    printf(\"%d pushed onto the stack\\n\", x);\n}\nvoid pop() {\n    struct Node *t;\n    if (top == NULL) {\n        printf(\"Stack Underflow! Stack is empty\\n\");\n        return;\n    }\n    t = top;\n    printf(\"%d popped from the stack\\n\", t->data);\n    top = top->next;\n    free(t);\n}\nvoid peek() {\n    if (top == NULL)\n        printf(\"Stack is empty\\n\");\n    else\n        printf(\"Top element is %d\\n\", top->data);\n}\nvoid display() {\n    struct Node *t = top;\n    if (top == NULL) {\n        printf(\"Stack is empty\\n\");\n        return;\n    }\n    printf(\"Stack elements (top to bottom): \");\n    while (t != NULL) {\n        printf(\"%d \", t->data);\n        t = t->next;\n    }\n    printf(\"\\n\");\n}\nint main() {\n    int choice, x;\n    while (1) {\n        printf(\"\\n--- STACK (LINKED LIST) MENU ---\\n\");\n        printf(\"1.Push 2.Pop 3.Peek 4.Display 5.Exit\\n\");\n        printf(\"Enter your choice: \");\n        if (scanf(\"%d\", &choice) != 1) break;\n        switch (choice) {\n            case 1: printf(\"Enter value to push: \");\n                    scanf(\"%d\", &x);\n                    push(x);\n                    break;\n            case 2:\n                    pop();\n                    break;\n            case 3:\n                    peek();\n                    break;\n            case 4:\n                    display();\n                    break;\n            case 5: printf(\"Exiting...\\n\");\n                    return 0;\n            default: printf(\"Invalid choice\\n\");\n        }\n    }\n    return 0;\n}",
+    "sampleOutput": "--- STACK (LINKED LIST) MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter value to push: 10\n10 pushed onto the stack\n--- STACK (LINKED LIST) MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter value to push: 20\n20 pushed onto the stack\n--- STACK (LINKED LIST) MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter value to push: 30\n30 pushed onto the stack\n--- STACK (LINKED LIST) MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 4\nStack elements (top to bottom): 30 20 10 \n--- STACK (LINKED LIST) MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nTop element is 30\n--- STACK (LINKED LIST) MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 2\n30 popped from the stack\n--- STACK (LINKED LIST) MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 4\nStack elements (top to bottom): 20 10 \n--- STACK (LINKED LIST) MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 2\n20 popped from the stack\n--- STACK (LINKED LIST) MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 2\n10 popped from the stack\n--- STACK (LINKED LIST) MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nStack Underflow! Stack is empty\n--- STACK (LINKED LIST) MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nStack is empty\n--- STACK (LINKED LIST) MENU ---\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\nEnter your choice: 5\nExiting...",
+    "result": "The program was compiled and executed. 10, 20 and 30 were pushed (Display: 30 20 10, Peek: 30) and popped in the order 30, 20, 10; Stack Underflow was reported on an empty stack. Thus the Stack ADT using a singly linked list was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "Which end of the Singly Linked List is used as the Stack top?", "a": "The head (beginning) of the linked list, so both push and pop run in O(1) time."},
+      {"q": "Does a linked-list Stack have a fixed overflow limit?", "a": "No, it can grow dynamically until system heap memory is exhausted."},
+      {"q": "What does top == NULL signify?", "a": "It signifies that the stack is empty."},
+      {"q": "What are the two pointer updates during Push?", "a": "n->next = top; and then top = n;."},
+      {"q": "Why must we store 't = top' before advancing top in Pop?", "a": "So we still have the address of the old top node to call free(t)."}
+    ]
+  },
+  {
+    "id": "Q7B",
+    "questionNumber": "Q7 (B)",
+    "title": "Queue ADT (Print Jobs) using Singly Linked List",
+    "category": "Stack & Queue",
+    "originalQuestion": "A computer lab maintains a queue of print jobs, where the first submitted document is printed first. Develop a C program using Queue ADT to implement Enqueue, Dequeue, Peek, and Display operations using Single Linked List.",
+    "logic": "Queue with front and rear pointers. Enqueue links a node after rear; Dequeue removes the front node (reset rear to NULL when queue becomes empty).",
+    "complexity": "Enqueue/Dequeue/Peek O(1)",
+    "keywords": ["queue", "adt", "print jobs", "singly linked list", "linked list", "front", "rear", "q7b", "q7 b"],
+    "definition": "A Queue using a Singly Linked List keeps two pointers: 'front' (where deletion happens) and 'rear' (where insertion happens). Enqueue links a new node after rear and dequeue removes the front node, giving FIFO order. When the last node is removed, rear is reset to NULL.",
+    "whyWeNeedIt": "An array queue has limited capacity. A linked-list queue can grow dynamically and both enqueue and dequeue stay O(1) because the rear pointer avoids traversing the list.",
+    "realTimeExample": "A shared printer in a computer lab accepts any number of documents. Each new document joins the end of the waiting list and the printer always takes the document at the front, so the queue can grow without a fixed limit.",
+    "applications": [
+      "Printer spooling and job scheduling",
+      "CPU / process scheduling queues in operating systems",
+      "Customer service and call-centre request queues",
+      "Breadth-first search and buffering of data streams"
+    ],
+    "advantages": [
+      "Dynamic size - no overflow limit",
+      "Enqueue and dequeue are O(1)",
+      "No shifting and no wasted space"
+    ],
+    "disadvantages": [
+      "Extra memory for pointers in every node",
+      "No random access to the middle elements",
+      "Pointer handling (front/rear) is error-prone"
+    ],
+    "aim": "To write a C program using the Queue ADT implemented with a Singly Linked List to perform Enqueue, Dequeue, Peek and Display operations for print jobs.",
+    "algorithm": [
+      "Start. Define a node with job (string) and next; set front = rear = NULL.",
+      "Display the menu and read the choice.",
+      "ENQUEUE: create a node with the job name; if rear == NULL set front = rear = node; otherwise set rear->next = node and rear = node.",
+      "DEQUEUE: if front == NULL, display 'Queue Empty'; otherwise set t = front, display its job, set front = front->next; if front becomes NULL set rear = NULL; free(t).",
+      "PEEK: if front == NULL display 'Queue is empty'; otherwise display front->job.",
+      "DISPLAY: traverse from front to NULL printing the job names.",
+      "Repeat until the choice is 5 (Exit). Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstruct Node {\n    char job[50];\n    struct Node *next;\n};\nstruct Node *front = NULL, *rear = NULL;\nvoid enqueue(char job[]) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    strcpy(n->job, job);\n    n->next = NULL;\n    if (rear == NULL)\n        front = rear = n;\n    else {\n        rear->next = n;\n        rear = n;\n    }\n    printf(\"Job '%s' added to the print queue\\n\", job);\n}\nvoid dequeue() {\n    struct Node *t;\n    if (front == NULL) {\n        printf(\"Queue Empty! No jobs to print\\n\");\n        return;\n    }\n    t = front;\n    printf(\"Printing job '%s' ... done (removed from queue)\\n\", t->job);\n    front = front->next;\n    if (front == NULL) rear = NULL;\n    free(t);\n}\nvoid peek() {\n    if (front == NULL)\n        printf(\"Queue is empty\\n\");\n    else\n        printf(\"Next job to print: %s\\n\", front->job);\n}\nvoid display() {\n    struct Node *t = front;\n    if (front == NULL) {\n        printf(\"Queue is empty\\n\");\n        return;\n    }\n    printf(\"Print queue (front to rear): \");\n    while (t != NULL) {\n        printf(\"%s \", t->job);\n        t = t->next;\n    }\n    printf(\"\\n\");\n}\nint main() {\n    int choice;\n    char job[50];\n    while (1) {\n        printf(\"\\n--- PRINT QUEUE (LINKED LIST) MENU ---\\n\");\n        printf(\"1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\\n\");\n        printf(\"Enter your choice: \");\n        if (scanf(\"%d\", &choice) != 1) break;\n        switch (choice) {\n            case 1: printf(\"Enter document name: \");\n                    scanf(\"%49s\", job);\n                    enqueue(job);\n                    break;\n            case 2:\n                    dequeue();\n                    break;\n            case 3:\n                    peek();\n                    break;\n            case 4:\n                    display();\n                    break;\n            case 5: printf(\"Exiting...\\n\");\n                    return 0;\n            default: printf(\"Invalid choice\\n\");\n        }\n    }\n    return 0;\n}",
+    "sampleOutput": "--- PRINT QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter document name: report.doc\nJob 'report.doc' added to the print queue\n--- PRINT QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter document name: notes.pdf\nJob 'notes.pdf' added to the print queue\n--- PRINT QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter document name: photo.png\nJob 'photo.png' added to the print queue\n--- PRINT QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 4\nPrint queue (front to rear): report.doc notes.pdf photo.png \n--- PRINT QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nNext job to print: report.doc\n--- PRINT QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nPrinting job 'report.doc' ... done (removed from queue)\n--- PRINT QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nNext job to print: notes.pdf\n--- PRINT QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nPrinting job 'notes.pdf' ... done (removed from queue)\n--- PRINT QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 4\nPrint queue (front to rear): photo.png \n--- PRINT QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nPrinting job 'photo.png' ... done (removed from queue)\n--- PRINT QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nQueue Empty! No jobs to print\n--- PRINT QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nQueue is empty\n--- PRINT QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 5\nExiting...",
+    "result": "The program was compiled and executed. The jobs report.doc, notes.pdf and photo.png were queued and printed in the same order (FIFO); 'Queue Empty' was displayed after the last job. Thus the print-job Queue using a singly linked list was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "Why do we maintain both front and rear pointers?", "a": "So that both dequeue (at front) and enqueue (at rear) operate in O(1) without traversing the list."},
+      {"q": "Why must we set rear = NULL when front becomes NULL in dequeue()?", "a": "Otherwise rear would remain a dangling pointer to the freed last node, causing errors on the next enqueue."},
+      {"q": "What advantage does a linked-list queue have over an array queue?", "a": "No fixed maximum capacity; it grows dynamically as needed."},
+      {"q": "What is the time complexity of Peek?", "a": "O(1), since front->job is accessed directly."},
+      {"q": "In what order does Display print the jobs?", "a": "From front to rear (oldest/next-to-print first)."}
+    ]
+  },
+  {
+    "id": "Q8A",
+    "questionNumber": "Q8 (A)",
+    "title": "Queue ADT using Singly Linked List",
+    "category": "Stack & Queue",
+    "originalQuestion": "Write a C program to implement Queue ADT operations using Single Linked List.",
+    "logic": "Queue with front and rear pointers. Enqueue links a node after rear; Dequeue removes the front node (reset rear to NULL when empty).",
+    "complexity": "Enqueue/Dequeue/Peek O(1)",
+    "keywords": ["queue", "adt", "singly linked list", "linked list", "enqueue", "dequeue", "q8a", "q8 a"],
+    "definition": "A Queue using a Singly Linked List keeps two pointers: 'front' (where deletion happens) and 'rear' (where insertion happens). Enqueue links a new node after rear and dequeue removes the front node, giving FIFO order. When the last node is removed, rear is reset to NULL.",
+    "whyWeNeedIt": "An array queue has limited capacity. A linked-list queue can grow dynamically and both enqueue and dequeue stay O(1) because the rear pointer avoids traversing the list.",
+    "realTimeExample": "Customers at a supermarket billing counter: the line may become short or long, a new customer stands at the end and the customer at the front is billed first.",
+    "applications": [
+      "Printer spooling and job scheduling",
+      "CPU / process scheduling queues in operating systems",
+      "Customer service and call-centre request queues",
+      "Breadth-first search and buffering of data streams"
+    ],
+    "advantages": [
+      "Dynamic size - no overflow limit",
+      "Enqueue and dequeue are O(1)",
+      "No shifting and no wasted space"
+    ],
+    "disadvantages": [
+      "Extra memory for pointers in every node",
+      "No random access to the middle elements",
+      "Pointer handling (front/rear) is error-prone"
+    ],
+    "aim": "To write a C program to implement the Queue ADT operations (Enqueue, Dequeue, Peek and Display) using a Singly Linked List.",
+    "algorithm": [
+      "Start. Define a node with data and next; set front = rear = NULL.",
+      "Display the menu and read the choice.",
+      "ENQUEUE: create a node with x; if rear == NULL set front = rear = node; otherwise rear->next = node and rear = node.",
+      "DEQUEUE: if front == NULL display 'Queue Underflow'; otherwise t = front, display t->data, front = front->next; if front == NULL set rear = NULL; free(t).",
+      "PEEK: if front == NULL display 'Queue is empty'; otherwise display front->data.",
+      "DISPLAY: traverse from front to NULL printing the data.",
+      "Repeat until the choice is 5 (Exit). Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *next;\n};\nstruct Node *front = NULL, *rear = NULL;\nvoid enqueue(int x) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    n->data = x;\n    n->next = NULL;\n    if (rear == NULL)\n        front = rear = n;\n    else {\n        rear->next = n;\n        rear = n;\n    }\n    printf(\"%d inserted into the queue\\n\", x);\n}\nvoid dequeue() {\n    struct Node *t;\n    if (front == NULL) {\n        printf(\"Queue Underflow! Queue is empty\\n\");\n        return;\n    }\n    t = front;\n    printf(\"%d deleted from the queue\\n\", t->data);\n    front = front->next;\n    if (front == NULL) rear = NULL;\n    free(t);\n}\nvoid peek() {\n    if (front == NULL)\n        printf(\"Queue is empty\\n\");\n    else\n        printf(\"Front element is %d\\n\", front->data);\n}\nvoid display() {\n    struct Node *t = front;\n    if (front == NULL) {\n        printf(\"Queue is empty\\n\");\n        return;\n    }\n    printf(\"Queue elements (front to rear): \");\n    while (t != NULL) {\n        printf(\"%d \", t->data);\n        t = t->next;\n    }\n    printf(\"\\n\");\n}\nint main() {\n    int choice, x;\n    while (1) {\n        printf(\"\\n--- QUEUE (LINKED LIST) MENU ---\\n\");\n        printf(\"1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\\n\");\n        printf(\"Enter your choice: \");\n        if (scanf(\"%d\", &choice) != 1) break;\n        switch (choice) {\n            case 1: printf(\"Enter value to insert: \");\n                    scanf(\"%d\", &x);\n                    enqueue(x);\n                    break;\n            case 2:\n                    dequeue();\n                    break;\n            case 3:\n                    peek();\n                    break;\n            case 4:\n                    display();\n                    break;\n            case 5: printf(\"Exiting...\\n\");\n                    return 0;\n            default: printf(\"Invalid choice\\n\");\n        }\n    }\n    return 0;\n}",
+    "sampleOutput": "--- QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter value to insert: 10\n10 inserted into the queue\n--- QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter value to insert: 20\n20 inserted into the queue\n--- QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter value to insert: 30\n30 inserted into the queue\n--- QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 4\nQueue elements (front to rear): 10 20 30 \n--- QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nFront element is 10\n--- QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\n10 deleted from the queue\n--- QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 4\nQueue elements (front to rear): 20 30 \n--- QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\n20 deleted from the queue\n--- QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\n30 deleted from the queue\n--- QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nQueue Underflow! Queue is empty\n--- QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nQueue is empty\n--- QUEUE (LINKED LIST) MENU ---\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\nEnter your choice: 5\nExiting...",
+    "result": "The program was compiled and executed. 10, 20 and 30 were inserted and deleted in the same order (10, 20, 30); Queue Underflow was reported on an empty queue. Thus the Queue ADT using a singly linked list was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What condition checks if a linked-list Queue is empty?", "a": "front == NULL."},
+      {"q": "What happens when the first element is enqueued into an empty linked-list Queue?", "a": "Both front and rear are set to point to the new node (front = rear = n)."},
+      {"q": "What is the time complexity of Enqueue and Dequeue?", "a": "O(1) constant time."},
+      {"q": "Why do we set n->next = NULL when creating a new node in enqueue()?", "a": "Because the newly enqueued node becomes the last node of the queue."},
+      {"q": "Can a linked-list queue ever show Queue Overflow?", "a": "Only if malloc() returns NULL when system heap memory is completely full."}
+    ]
+  },
+  {
+    "id": "Q8B",
+    "questionNumber": "Q8 (B)",
+    "title": "Stack ADT (Undo History) using Singly Linked List",
+    "category": "Stack & Queue",
+    "originalQuestion": "A text editor maintains a history of user actions and allows the user to undo the most recent action first. Develop a C program using Stack ADT to implement Push, Pop, Peek, and Display operations using Single Linked List.",
+    "logic": "Stack of actions using a linked list. Each new action is inserted at the head (Push); Undo removes the head (Pop), so the most recent action is undone first.",
+    "complexity": "Push/Pop/Peek O(1)",
+    "keywords": ["stack", "undo history", "text editor", "singly linked list", "linked list", "q8b", "q8 b"],
+    "definition": "A Stack using a Singly Linked List keeps the LIFO rule by treating the head of the list as the top of the stack. Push inserts a new node at the head and pop removes the head node, so both operations take place at one end only.",
+    "whyWeNeedIt": "An array stack has a fixed capacity and overflows. With a linked list the stack can grow as long as memory is available, and no space is reserved in advance.",
+    "realTimeExample": "In a text editor every action (typing, bold, paste) is remembered. When you press Ctrl+Z (Undo) the most recent action is reverted first, then the one before it - the actions are kept as a stack.",
+    "applications": [
+      "Undo / Redo features and browser history",
+      "Function call management and recursion removal",
+      "Expression evaluation and syntax parsing",
+      "Backtracking problems such as maze solving"
+    ],
+    "advantages": [
+      "No fixed size - there is no overflow until memory ends",
+      "Push and pop are O(1)",
+      "Memory is allocated only when needed"
+    ],
+    "disadvantages": [
+      "Extra memory for the next pointer of every node",
+      "Dynamic allocation is slower than array access",
+      "Memory leaks are possible if nodes are not freed"
+    ],
+    "aim": "To write a C program using the Stack ADT implemented with a Singly Linked List to perform Push, Pop, Peek and Display operations for the undo history of a text editor.",
+    "algorithm": [
+      "Start. Define a node with action (string) and next; set top = NULL.",
+      "Display the menu (Push Action, Pop Undo, Peek, Display, Exit) and read the choice.",
+      "PUSH: create a node with the action name, set n->next = top and top = n.",
+      "POP (Undo): if top == NULL, display 'Nothing to undo'; otherwise set t = top, display the action as reverted, set top = top->next and free(t).",
+      "PEEK: if top == NULL, display 'No actions in history'; otherwise display top->action.",
+      "DISPLAY: traverse from top to NULL printing the actions (most recent first).",
+      "Repeat until the choice is 5 (Exit). Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstruct Node {\n    char action[50];\n    struct Node *next;\n};\nstruct Node *top = NULL;\nvoid push(char action[]) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    strcpy(n->action, action);\n    n->next = top;\n    top = n;\n    printf(\"Action '%s' recorded\\n\", action);\n}\nvoid pop() {\n    struct Node *t;\n    if (top == NULL) {\n        printf(\"Nothing to undo! History is empty\\n\");\n        return;\n    }\n    t = top;\n    printf(\"Undo: '%s' reverted\\n\", t->action);\n    top = top->next;\n    free(t);\n}\nvoid peek() {\n    if (top == NULL)\n        printf(\"No actions in history\\n\");\n    else\n        printf(\"Most recent action: %s\\n\", top->action);\n}\nvoid display() {\n    struct Node *t = top;\n    if (top == NULL) {\n        printf(\"History is empty\\n\");\n        return;\n    }\n    printf(\"Action history (most recent first):\\n\");\n    while (t != NULL) {\n        printf(\"  %s\\n\", t->action);\n        t = t->next;\n    }\n}\nint main() {\n    int choice;\n    char action[50];\n    while (1) {\n        printf(\"\\n--- UNDO HISTORY (LINKED LIST) MENU ---\\n\");\n        printf(\"1.Push(Action) 2.Pop(Undo) 3.Peek 4.Display 5.Exit\\n\");\n        printf(\"Enter your choice: \");\n        if (scanf(\"%d\", &choice) != 1) break;\n        switch (choice) {\n            case 1: printf(\"Enter action: \");\n                    scanf(\"%49s\", action);\n                    push(action);\n                    break;\n            case 2:\n                    pop();\n                    break;\n            case 3:\n                    peek();\n                    break;\n            case 4:\n                    display();\n                    break;\n            case 5: printf(\"Exiting...\\n\");\n                    return 0;\n            default: printf(\"Invalid choice\\n\");\n        }\n    }\n    return 0;\n}",
+    "sampleOutput": "--- UNDO HISTORY (LINKED LIST) MENU ---\n1.Push(Action) 2.Pop(Undo) 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter action: Type_Hello\nAction 'Type_Hello' recorded\n--- UNDO HISTORY (LINKED LIST) MENU ---\n1.Push(Action) 2.Pop(Undo) 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter action: Bold_Text\nAction 'Bold_Text' recorded\n--- UNDO HISTORY (LINKED LIST) MENU ---\n1.Push(Action) 2.Pop(Undo) 3.Peek 4.Display 5.Exit\nEnter your choice: 1\nEnter action: Paste\nAction 'Paste' recorded\n--- UNDO HISTORY (LINKED LIST) MENU ---\n1.Push(Action) 2.Pop(Undo) 3.Peek 4.Display 5.Exit\nEnter your choice: 4\nAction history (most recent first):\n  Paste\n  Bold_Text\n  Type_Hello\n--- UNDO HISTORY (LINKED LIST) MENU ---\n1.Push(Action) 2.Pop(Undo) 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nMost recent action: Paste\n--- UNDO HISTORY (LINKED LIST) MENU ---\n1.Push(Action) 2.Pop(Undo) 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nUndo: 'Paste' reverted\n--- UNDO HISTORY (LINKED LIST) MENU ---\n1.Push(Action) 2.Pop(Undo) 3.Peek 4.Display 5.Exit\nEnter your choice: 3\nMost recent action: Bold_Text\n--- UNDO HISTORY (LINKED LIST) MENU ---\n1.Push(Action) 2.Pop(Undo) 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nUndo: 'Bold_Text' reverted\n--- UNDO HISTORY (LINKED LIST) MENU ---\n1.Push(Action) 2.Pop(Undo) 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nUndo: 'Type_Hello' reverted\n--- UNDO HISTORY (LINKED LIST) MENU ---\n1.Push(Action) 2.Pop(Undo) 3.Peek 4.Display 5.Exit\nEnter your choice: 2\nNothing to undo! History is empty\n--- UNDO HISTORY (LINKED LIST) MENU ---\n1.Push(Action) 2.Pop(Undo) 3.Peek 4.Display 5.Exit\nEnter your choice: 5\nExiting...",
+    "result": "The program was compiled and executed. The actions Type_Hello, Bold_Text and Paste were recorded; Undo reverted them in the order Paste, Bold_Text, Type_Hello (most recent first) and 'Nothing to undo' was shown for an empty history. Thus the undo-history Stack using a singly linked list was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "Why is a linked-list Stack better than an array Stack for an Undo feature?", "a": "Users perform an unpredictable number of edits, so a dynamic linked list avoids hitting a fixed capacity limit."},
+      {"q": "Which operation corresponds to performing an edit and pressing Ctrl+Z?", "a": "Performing an edit is Push, and pressing Ctrl+Z (Undo) is Pop."},
+      {"q": "What does Peek show in this program?", "a": "It displays the most recent action without undoing it."},
+      {"q": "What is the time complexity of Push and Pop here?", "a": "O(1) constant time."},
+      {"q": "Why does Display print the actions in reverse order of entry?", "a": "Because Push inserts at the head (top), so traversing from top visits the newest action first."}
+    ]
+  },
+  {
+    "id": "Q9A",
+    "questionNumber": "Q9 (A)",
+    "title": "BST - Insertion",
+    "category": "Binary Search Tree",
+    "originalQuestion": "Write a C program to implement insertion operation on Binary Search Tree.",
+    "logic": "If tree is empty create the root. Otherwise go left when x < root->data, right when x > root->data, and recursively place the new node at a NULL position.",
+    "complexity": "Average O(log n), Worst O(n)",
+    "keywords": ["bst", "binary search tree", "insertion", "tree", "inorder", "q9a", "q9 a"],
+    "definition": "A Binary Search Tree (BST) is a binary tree in which, for every node, all values in the left subtree are smaller and all values in the right subtree are larger than the node's value. Insertion starts at the root, moves left or right by comparing values, and places the new node at the first empty (NULL) position.",
+    "whyWeNeedIt": "Searching a sorted array is fast but insertion is slow (shifting); a linked list inserts fast but searches slowly. A BST keeps data ordered and gives O(log n) average time for search, insertion and deletion.",
+    "realTimeExample": "A library catalogue arranged so that smaller book IDs go to the left and larger IDs to the right. When a new book arrives, the librarian starts at the top, goes left or right by comparing IDs, and puts the book at the first empty place.",
+    "applications": [
+      "Database indexing and symbol tables in compilers",
+      "Dictionaries, sets and maps (ordered containers)",
+      "Maintaining sorted dynamic data",
+      "Auto-complete and range queries"
+    ],
+    "advantages": [
+      "Average time for insert/search/delete is O(log n)",
+      "Inorder traversal gives sorted output",
+      "Dynamic size; no shifting of elements"
+    ],
+    "disadvantages": [
+      "Sorted input makes the tree skewed and the time O(n)",
+      "Extra memory for two pointers in each node",
+      "Not self-balancing; recursion uses stack space"
+    ],
+    "aim": "To write a C program to implement the insertion operation on a Binary Search Tree.",
+    "algorithm": [
+      "Start. Define a node with data, left and right; set root = NULL.",
+      "Read the number of nodes n and the n values.",
+      "For each value x call insert(root, x).",
+      "In insert(root, x): if root == NULL, create and return a new node with x.",
+      "If x < root->data, set root->left = insert(root->left, x).",
+      "Else if x > root->data, set root->right = insert(root->right, x).",
+      "Otherwise (equal value) display 'Duplicate value ignored'. Return root.",
+      "Display the inorder traversal of the tree (sorted order).",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\nstruct Node *newNode(int x) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    n->data = x;\n    n->left = n->right = NULL;\n    return n;\n}\nstruct Node *insert(struct Node *root, int x) {\n    if (root == NULL) return newNode(x);\n    if (x < root->data)\n        root->left = insert(root->left, x);\n    else if (x > root->data)\n        root->right = insert(root->right, x);\n    else\n        printf(\"Duplicate value %d ignored\\n\", x);\n    return root;\n}\nvoid inorder(struct Node *root) {\n    if (root != NULL) {\n        inorder(root->left);\n        printf(\"%d \", root->data);\n        inorder(root->right);\n    }\n}\nint main() {\n    struct Node *root = NULL;\n    int n, i, x;\n    printf(\"Enter number of nodes to insert: \");\n    scanf(\"%d\", &n);\n    printf(\"Enter %d values: \", n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        root = insert(root, x);\n    }\n    printf(\"Inorder traversal of BST (sorted order): \");\n    inorder(root);\n    printf(\"\\n\");\n    return 0;\n}",
+    "sampleOutput": "Enter number of nodes to insert: 7\nEnter 7 values: 50 30 70 20 40 60 80\nInorder traversal of BST (sorted order): 20 30 40 50 60 70 80",
+    "result": "The program was compiled and executed. The values 50 30 70 20 40 60 80 were inserted into the BST and the inorder traversal printed 20 30 40 50 60 70 80, which confirms the BST property. Thus insertion in a Binary Search Tree was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What is the Binary Search Tree (BST) property?", "a": "For every node, all values in its left subtree are smaller and all values in its right subtree are larger."},
+      {"q": "Where is a new node always inserted in a standard BST?", "a": "At a NULL leaf position."},
+      {"q": "What is the worst-case time complexity of BST insertion?", "a": "O(n), which occurs when the inserted data is already sorted and forms a skewed tree."},
+      {"q": "Why does this program print inorder traversal after insertion?", "a": "Because inorder traversal of a valid BST always produces elements in sorted ascending order."},
+      {"q": "How are duplicate values handled in this program?", "a": "They are ignored and not inserted into the tree."}
+    ]
+  },
+  {
+    "id": "Q9B",
+    "questionNumber": "Q9 (B)",
+    "title": "BST - Deletion",
+    "category": "Binary Search Tree",
+    "originalQuestion": "Write a C program to implement Deletion operation on Binary Search Tree.",
+    "logic": "Find the node. Case 1: leaf, delete it. Case 2: one child, replace node with its child. Case 3: two children, copy the inorder successor (minimum of right subtree) and delete that successor.",
+    "complexity": "Average O(log n), Worst O(n)",
+    "keywords": ["bst", "binary search tree", "deletion", "delete", "inorder successor", "q9b", "q9 b"],
+    "definition": "Deletion in a BST removes a node while keeping the BST property. There are three cases: (1) a leaf node is simply removed; (2) a node with one child is replaced by that child; (3) a node with two children is replaced by its inorder successor (the smallest value of the right subtree), and then the successor node is deleted.",
+    "whyWeNeedIt": "Data in a real system is not only added but also removed. A delete routine is needed so that the tree stays ordered and keeps working correctly for later searches and insertions.",
+    "realTimeExample": "A library removes a lost or damaged book from its ID-ordered catalogue. If the book has no related entries below it, it is simply removed; otherwise the next higher book ID takes its place so that the order of the catalogue is not disturbed.",
+    "applications": [
+      "Removing records from database indexes",
+      "Removing entries from dictionaries, sets and symbol tables",
+      "Inventory or library systems where items are withdrawn",
+      "Dynamic ordered collections in operating systems"
+    ],
+    "advantages": [
+      "Average time O(log n)",
+      "Tree remains sorted after deletion",
+      "No shifting of the remaining data"
+    ],
+    "disadvantages": [
+      "The two-children case is complex to code",
+      "Repeated deletions can unbalance the tree",
+      "Worst-case time O(n) for a skewed tree"
+    ],
+    "aim": "To write a C program to implement the deletion operation on a Binary Search Tree.",
+    "algorithm": [
+      "Start. Build the BST by inserting the n input values.",
+      "Display the inorder traversal before deletion and read the value key to delete.",
+      "Call deleteNode(root, key). If root == NULL, display 'not found' and return.",
+      "If key < root->data, go to the left subtree; if key > root->data, go to the right subtree.",
+      "If key == root->data: if the left child is NULL, free the node and return its right child; else if the right child is NULL, free the node and return its left child.",
+      "If the node has two children, find temp = minimum node of the right subtree, copy temp->data into root->data and delete temp->data from the right subtree.",
+      "Return root and display the inorder traversal after deletion.",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\nstruct Node *newNode(int x) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    n->data = x;\n    n->left = n->right = NULL;\n    return n;\n}\nstruct Node *insert(struct Node *root, int x) {\n    if (root == NULL) return newNode(x);\n    if (x < root->data)\n        root->left = insert(root->left, x);\n    else if (x > root->data)\n        root->right = insert(root->right, x);\n    else\n        printf(\"Duplicate value %d ignored\\n\", x);\n    return root;\n}\nstruct Node *minValueNode(struct Node *root) {\n    while (root->left != NULL)\n        root = root->left;\n    return root;\n}\nstruct Node *deleteNode(struct Node *root, int key) {\n    struct Node *temp;\n    if (root == NULL) {\n        printf(\"Value %d not found in the BST\\n\", key);\n        return root;\n    }\n    if (key < root->data)\n        root->left = deleteNode(root->left, key);\n    else if (key > root->data)\n        root->right = deleteNode(root->right, key);\n    else {\n        if (root->left == NULL) {\n            temp = root->right;\n            free(root);\n            return temp;\n        } else if (root->right == NULL) {\n            temp = root->left;\n            free(root);\n            return temp;\n        }\n        temp = minValueNode(root->right);\n        root->data = temp->data;\n        root->right = deleteNode(root->right, temp->data);\n    }\n    return root;\n}\nvoid inorder(struct Node *root) {\n    if (root != NULL) {\n        inorder(root->left);\n        printf(\"%d \", root->data);\n        inorder(root->right);\n    }\n}\nint main() {\n    struct Node *root = NULL;\n    int n, i, x, key;\n    printf(\"Enter number of nodes: \");\n    scanf(\"%d\", &n);\n    printf(\"Enter %d values: \", n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        root = insert(root, x);\n    }\n    printf(\"Inorder before deletion: \");\n    inorder(root);\n    printf(\"\\nEnter value to delete: \");\n    scanf(\"%d\", &key);\n    root = deleteNode(root, key);\n    printf(\"Inorder after deletion: \");\n    inorder(root);\n    printf(\"\\n\");\n    return 0;\n}",
+    "sampleOutput": "Enter number of nodes: 7\nEnter 7 values: 50 30 70 20 40 60 80\nInorder before deletion: 20 30 40 50 60 70 80 \nEnter value to delete: 50\nInorder after deletion: 20 30 40 60 70 80",
+    "result": "The program was compiled and executed. The tree built from 50 30 70 20 40 60 80 had inorder 20 30 40 50 60 70 80; after deleting the root node 50 (two children, replaced by its successor 60), the inorder traversal was 20 30 40 60 70 80. Thus deletion in a Binary Search Tree was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What are the three cases of deletion in a BST?", "a": "Case 1: Leaf node (0 children); Case 2: Node with 1 child; Case 3: Node with 2 children."},
+      {"q": "What is the inorder successor of a node?", "a": "The smallest node in its right subtree (found by moving left as far as possible from root->right)."},
+      {"q": "Can we also use the inorder predecessor when deleting a node with two children?", "a": "Yes, the largest value in the left subtree can also be used."},
+      {"q": "Why does minValueNode() loop while (root->left != NULL)?", "a": "Because in a BST, the minimum value in any subtree is always at its leftmost node."},
+      {"q": "What is the time complexity of BST deletion?", "a": "Average O(log n), worst case O(n) for an unbalanced/skewed tree."}
+    ]
+  },
+  {
+    "id": "Q10A",
+    "questionNumber": "Q10 (A)",
+    "title": "BST - Search",
+    "category": "Binary Search Tree",
+    "originalQuestion": "Write a C program to implement search operation on Binary Search Tree.",
+    "logic": "Compare key with root: equal means found; smaller means search the left subtree; larger means search the right subtree; NULL means not found.",
+    "complexity": "Average O(log n), Worst O(n)",
+    "keywords": ["bst", "binary search tree", "search", "q10a", "q10 a"],
+    "definition": "Searching in a BST uses the ordering property. The key is compared with the root: if equal the search is successful; if smaller the search continues in the left subtree; if larger in the right subtree. Reaching a NULL pointer means the key is not present.",
+    "whyWeNeedIt": "Each comparison removes one whole subtree from consideration, so a search needs far fewer comparisons than a linear scan - about log n comparisons for a balanced tree.",
+    "realTimeExample": "Searching a product by its code in a shop's database index: at each step the clerk compares the code with the current entry and moves only to the smaller or the larger side, ignoring the other half completely.",
+    "applications": [
+      "Searching records by ID in database indexes",
+      "Look-ups in dictionaries and symbol tables",
+      "Checking membership in ordered sets",
+      "Library and inventory catalogue search"
+    ],
+    "advantages": [
+      "Average time O(log n)",
+      "Simple recursive logic",
+      "Works efficiently on dynamic data"
+    ],
+    "disadvantages": [
+      "Worst case O(n) when the tree is skewed",
+      "Needs extra pointer memory",
+      "Recursive version uses stack space"
+    ],
+    "aim": "To write a C program to implement the search operation on a Binary Search Tree.",
+    "algorithm": [
+      "Start. Build the BST by inserting the n input values.",
+      "Read the value key to be searched.",
+      "Call search(root, key).",
+      "In search(root, key): if root == NULL or root->data == key, return root.",
+      "If key < root->data, return search(root->left, key); otherwise return search(root->right, key).",
+      "If the returned pointer is not NULL display 'FOUND'; otherwise display 'NOT FOUND'.",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\nstruct Node *newNode(int x) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    n->data = x;\n    n->left = n->right = NULL;\n    return n;\n}\nstruct Node *insert(struct Node *root, int x) {\n    if (root == NULL) return newNode(x);\n    if (x < root->data)\n        root->left = insert(root->left, x);\n    else if (x > root->data)\n        root->right = insert(root->right, x);\n    else\n        printf(\"Duplicate value %d ignored\\n\", x);\n    return root;\n}\nstruct Node *search(struct Node *root, int key) {\n    if (root == NULL || root->data == key)\n        return root;\n    if (key < root->data)\n        return search(root->left, key);\n    return search(root->right, key);\n}\nint main() {\n    struct Node *root = NULL;\n    int n, i, x, key;\n    printf(\"Enter number of nodes: \");\n    scanf(\"%d\", &n);\n    printf(\"Enter %d values: \", n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        root = insert(root, x);\n    }\n    printf(\"Enter value to search: \");\n    scanf(\"%d\", &key);\n    if (search(root, key) != NULL)\n        printf(\"Value %d is FOUND in the BST\\n\", key);\n    else\n        printf(\"Value %d is NOT FOUND in the BST\\n\", key);\n    return 0;\n}",
+    "sampleOutput": "Enter number of nodes: 7\nEnter 7 values: 50 30 70 20 40 60 80\nEnter value to search: 60\nValue 60 is FOUND in the BST",
+    "result": "The program was compiled and executed. In the BST built from 50 30 70 20 40 60 80, the search for 60 displayed 'Value 60 is FOUND in the BST'. Thus the search operation on a Binary Search Tree was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What are the base cases in recursive BST search?", "a": "root == NULL (not found) and root->data == key (found)."},
+      {"q": "Why is BST search faster than Linear Search on average?", "a": "At each step, half of the remaining tree is eliminated, giving O(log n) average time instead of O(n)."},
+      {"q": "When does BST search degrade to O(n)?", "a": "When the tree is skewed (e.g., elements inserted in sorted order), forming a chain."},
+      {"q": "What does search() return if the key is not in the tree?", "a": "It returns NULL."},
+      {"q": "What is the space complexity of recursive BST search?", "a": "O(h) on the call stack, where h is the height of the tree (O(log n) balanced, O(n) skewed)."}
+    ]
+  },
+  {
+    "id": "Q10B",
+    "questionNumber": "Q10 (B)",
+    "title": "BST Inorder (Left-Root-Right) - Book IDs",
+    "category": "Binary Search Tree",
+    "originalQuestion": "A library stores book identification numbers in a Binary Search Tree (BST) and wants to display them in ascending order. Write a C program to implement Left–Root–Right on the BST and display all book IDs.",
+    "logic": "Inorder traversal: visit Left subtree, then Root, then Right subtree. In a BST this prints the values in ascending order.",
+    "complexity": "Time O(n)",
+    "keywords": ["bst", "inorder", "left-root-right", "book ids", "ascending", "traversal", "q10b", "q10 b"],
+    "definition": "Inorder traversal visits the nodes of a binary tree in the order Left subtree - Root - Right subtree (LNR). For a Binary Search Tree it always produces the values in ascending (sorted) order.",
+    "whyWeNeedIt": "A tree is not linear, so a rule is needed to visit all its nodes exactly once. Inorder traversal is the rule that gives a BST's data in sorted order without a separate sorting step.",
+    "realTimeExample": "A library stores book IDs in a BST. To print the list of all books in increasing order of ID, the system visits the left side (smaller IDs), then the current book, then the right side (larger IDs).",
+    "applications": [
+      "Displaying BST data in ascending order",
+      "Checking whether a binary tree is a valid BST",
+      "Finding the k-th smallest element and range queries",
+      "Converting a BST to a sorted list"
+    ],
+    "advantages": [
+      "Produces sorted output from a BST automatically",
+      "Simple recursive code",
+      "Visits every node exactly once - O(n)"
+    ],
+    "disadvantages": [
+      "Recursion uses O(h) stack space (h = height)",
+      "The whole tree must be traversed even to read a few values",
+      "Does not give the tree structure (cannot rebuild the tree alone)"
+    ],
+    "aim": "To write a C program to implement Left-Root-Right (inorder) traversal on a BST and display all book IDs in ascending order.",
+    "algorithm": [
+      "Start. Build the BST by inserting the n book IDs.",
+      "Call inorder(root).",
+      "In inorder(root): if root != NULL, call inorder(root->left).",
+      "Display root->data.",
+      "Call inorder(root->right).",
+      "The IDs are displayed in ascending order.",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\nstruct Node *newNode(int x) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    n->data = x;\n    n->left = n->right = NULL;\n    return n;\n}\nstruct Node *insert(struct Node *root, int x) {\n    if (root == NULL) return newNode(x);\n    if (x < root->data)\n        root->left = insert(root->left, x);\n    else if (x > root->data)\n        root->right = insert(root->right, x);\n    else\n        printf(\"Duplicate value %d ignored\\n\", x);\n    return root;\n}\nvoid inorder(struct Node *root) {\n    if (root != NULL) {\n        inorder(root->left);\n        printf(\"%d \", root->data);\n        inorder(root->right);\n    }\n}\nint main() {\n    struct Node *root = NULL;\n    int n, i, x;\n    printf(\"Enter number of books: \");\n    scanf(\"%d\", &n);\n    printf(\"Enter %d values: \", n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        root = insert(root, x);\n    }\n    printf(\"Book IDs in ascending order (Left-Root-Right): \");\n    inorder(root);\n    printf(\"\\n\");\n    return 0;\n}",
+    "sampleOutput": "Enter number of books: 7\nEnter 7 values: 50 30 70 20 40 60 80\nBook IDs in ascending order (Left-Root-Right): 20 30 40 50 60 70 80",
+    "result": "The program was compiled and executed. For the IDs 50 30 70 20 40 60 80 the Left-Root-Right traversal displayed 20 30 40 50 60 70 80, i.e. the book IDs in ascending order. Thus inorder traversal of a BST was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What is the order of visiting nodes in Inorder traversal?", "a": "Left subtree, then Root, then Right subtree (LNR)."},
+      {"q": "Why does Inorder traversal of a BST print sorted values?", "a": "Because every node in the left subtree is smaller than the root, and every node in the right subtree is larger."},
+      {"q": "What is the time complexity of Inorder traversal?", "a": "O(n), where n is the number of nodes in the tree."},
+      {"q": "How could you print the BST values in descending order?", "a": "By doing reverse inorder traversal: Right subtree, then Root, then Left subtree."},
+      {"q": "What is the base condition that stops recursion in inorder()?", "a": "root == NULL."}
+    ]
+  },
+  {
+    "id": "Q11A",
+    "questionNumber": "Q11 (A)",
+    "title": "BST Preorder Traversal",
+    "category": "Binary Search Tree",
+    "originalQuestion": "Write a C program to implement preorder traversal operation on Binary Search Tree.",
+    "logic": "Preorder traversal: visit Root, then Left subtree, then Right subtree.",
+    "complexity": "Time O(n)",
+    "keywords": ["bst", "preorder", "traversal", "root-left-right", "nlr", "q11a", "q11 a"],
+    "definition": "Preorder traversal visits the nodes of a binary tree in the order Root - Left subtree - Right subtree (NLR). The root of every subtree is processed before its children.",
+    "whyWeNeedIt": "When a parent must be handled before its children - copying a tree, printing a hierarchy from top to bottom, creating prefix expressions - preorder is the natural order.",
+    "realTimeExample": "Copying a folder structure: the folder itself is created first, then its left sub-folders, then its right sub-folders. Printing a company hierarchy from the top boss downwards is also a preorder visit.",
+    "applications": [
+      "Creating a copy of a tree",
+      "Prefix expression of an expression tree",
+      "Saving / serialising a tree structure",
+      "Printing organisation charts or folder structures top-down"
+    ],
+    "advantages": [
+      "Root is visited first, good for top-down processing",
+      "Preorder with the BST insertion rule can rebuild the same tree",
+      "Simple recursive code, O(n) time"
+    ],
+    "disadvantages": [
+      "Output of a BST is not sorted",
+      "Recursion needs O(h) stack space",
+      "All nodes must be visited"
+    ],
+    "aim": "To write a C program to implement the preorder traversal operation on a Binary Search Tree.",
+    "algorithm": [
+      "Start. Build the BST by inserting the n input values.",
+      "Call preorder(root).",
+      "In preorder(root): if root != NULL, display root->data (Root).",
+      "Call preorder(root->left) (Left).",
+      "Call preorder(root->right) (Right).",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\nstruct Node *newNode(int x) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    n->data = x;\n    n->left = n->right = NULL;\n    return n;\n}\nstruct Node *insert(struct Node *root, int x) {\n    if (root == NULL) return newNode(x);\n    if (x < root->data)\n        root->left = insert(root->left, x);\n    else if (x > root->data)\n        root->right = insert(root->right, x);\n    else\n        printf(\"Duplicate value %d ignored\\n\", x);\n    return root;\n}\nvoid preorder(struct Node *root) {\n    if (root != NULL) {\n        printf(\"%d \", root->data);\n        preorder(root->left);\n        preorder(root->right);\n    }\n}\nint main() {\n    struct Node *root = NULL;\n    int n, i, x;\n    printf(\"Enter number of nodes: \");\n    scanf(\"%d\", &n);\n    printf(\"Enter %d values: \", n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        root = insert(root, x);\n    }\n    printf(\"Preorder traversal (Root-Left-Right): \");\n    preorder(root);\n    printf(\"\\n\");\n    return 0;\n}",
+    "sampleOutput": "Enter number of nodes: 7\nEnter 7 values: 50 30 70 20 40 60 80\nPreorder traversal (Root-Left-Right): 50 30 20 40 70 60 80",
+    "result": "The program was compiled and executed. For the values 50 30 70 20 40 60 80 the preorder traversal (Root-Left-Right) displayed 50 30 20 40 70 60 80. Thus preorder traversal of a BST was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What is the visiting order of Preorder traversal?", "a": "Root, then Left subtree, then Right subtree (NLR)."},
+      {"q": "Which node is always printed first in Preorder traversal?", "a": "The root node of the tree."},
+      {"q": "Why is Preorder useful for copying a BST?", "a": "Inserting the preorder output into an empty BST recreates the exact same tree structure."},
+      {"q": "Which expression notation corresponds to Preorder traversal of an expression tree?", "a": "Prefix (Polish) notation."},
+      {"q": "What is the time complexity of Preorder traversal?", "a": "O(n), where n is the number of nodes."}
+    ]
+  },
+  {
+    "id": "Q11B",
+    "questionNumber": "Q11 (B)",
+    "title": "BST Left-Right-Root (Postorder) - Student Roll Numbers",
+    "category": "Binary Search Tree",
+    "originalQuestion": "A college stores student roll numbers in a Binary Search Tree (BST) and wants to display them by visiting the left subtree, right subtree, and root node. Write a C program to implement Left–Right–Root on the BST and display all student roll numbers.",
+    "logic": "Left-Right-Root order is Postorder traversal: visit Left subtree, then Right subtree, then the Root.",
+    "complexity": "Time O(n)",
+    "keywords": ["bst", "postorder", "left-right-root", "roll numbers", "traversal", "q11b", "q11 b"],
+    "definition": "Postorder traversal visits the nodes of a binary tree in the order Left subtree - Right subtree - Root (LRN). Both children of a node are processed before the node itself.",
+    "whyWeNeedIt": "When a node can be processed only after its children - deleting a tree safely, finding the size of folders, evaluating an expression tree - postorder is the required order.",
+    "realTimeExample": "Deleting a folder from a computer: all the files and sub-folders inside it (left and right) must be removed first, and the folder itself is removed last. The same bottom-up order is used to display the roll numbers in Left-Right-Root order.",
+    "applications": [
+      "Deleting or freeing all nodes of a tree",
+      "Postfix expression of an expression tree and its evaluation",
+      "Calculating the size/height of a tree or the space used by folders",
+      "Dependency resolution (children before parent)"
+    ],
+    "advantages": [
+      "Children are processed before the parent, ideal for bottom-up work",
+      "Safe order for deleting tree nodes",
+      "Simple recursive code, O(n) time"
+    ],
+    "disadvantages": [
+      "Output of a BST is not sorted",
+      "Recursion needs O(h) stack space",
+      "Root is visited last, so it is unsuitable for top-down tasks"
+    ],
+    "aim": "To write a C program to implement Left-Right-Root (postorder) traversal on a BST and display all student roll numbers.",
+    "algorithm": [
+      "Start. Build the BST by inserting the n roll numbers.",
+      "Call postorder(root).",
+      "In postorder(root): if root != NULL, call postorder(root->left) (Left).",
+      "Call postorder(root->right) (Right).",
+      "Display root->data (Root).",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\nstruct Node *newNode(int x) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    n->data = x;\n    n->left = n->right = NULL;\n    return n;\n}\nstruct Node *insert(struct Node *root, int x) {\n    if (root == NULL) return newNode(x);\n    if (x < root->data)\n        root->left = insert(root->left, x);\n    else if (x > root->data)\n        root->right = insert(root->right, x);\n    else\n        printf(\"Duplicate value %d ignored\\n\", x);\n    return root;\n}\nvoid postorder(struct Node *root) {\n    if (root != NULL) {\n        postorder(root->left);\n        postorder(root->right);\n        printf(\"%d \", root->data);\n    }\n}\nint main() {\n    struct Node *root = NULL;\n    int n, i, x;\n    printf(\"Enter number of students: \");\n    scanf(\"%d\", &n);\n    printf(\"Enter %d values: \", n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        root = insert(root, x);\n    }\n    printf(\"Roll numbers in Left-Right-Root order: \");\n    postorder(root);\n    printf(\"\\n\");\n    return 0;\n}",
+    "sampleOutput": "Enter number of students: 7\nEnter 7 values: 50 30 70 20 40 60 80\nRoll numbers in Left-Right-Root order: 20 40 30 60 80 70 50",
+    "result": "The program was compiled and executed. For the roll numbers 50 30 70 20 40 60 80 the Left-Right-Root traversal displayed 20 40 30 60 80 70 50. Thus postorder traversal of a BST was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "Which traversal corresponds to Left-Right-Root?", "a": "Postorder traversal (LRN)."},
+      {"q": "Which node is printed last in Postorder traversal?", "a": "The root node of the tree."},
+      {"q": "Why is Postorder used when freeing all memory of a binary tree?", "a": "Because child nodes must be freed before the parent node, otherwise pointers to children would be lost."},
+      {"q": "Which expression notation corresponds to Postorder traversal?", "a": "Postfix (Reverse Polish) notation."},
+      {"q": "What is the time and space complexity of Postorder traversal?", "a": "Time is O(n) and auxiliary stack space is O(h), where h is tree height."}
+    ]
+  },
+  {
+    "id": "Q12A",
+    "questionNumber": "Q12 (A)",
+    "title": "BST Postorder Traversal",
+    "category": "Binary Search Tree",
+    "originalQuestion": "Write a C program to implement postorder traversal operation on Binary Search Tree.",
+    "logic": "Postorder traversal: visit Left subtree, then Right subtree, then the Root.",
+    "complexity": "Time O(n)",
+    "keywords": ["bst", "postorder", "traversal", "left-right-root", "lrn", "q12a", "q12 a"],
+    "definition": "Postorder traversal visits the nodes of a binary tree in the order Left subtree - Right subtree - Root (LRN). Both children of a node are processed before the node itself.",
+    "whyWeNeedIt": "When a node can be processed only after its children - deleting a tree safely, finding the size of folders, evaluating an expression tree - postorder is the required order.",
+    "realTimeExample": "Calculating the total disk space used by a folder: the sizes of all its sub-folders must be calculated first, and only then the folder's own total can be found - children before parent, which is postorder.",
+    "applications": [
+      "Deleting or freeing all nodes of a tree",
+      "Postfix expression of an expression tree and its evaluation",
+      "Calculating the size/height of a tree or the space used by folders",
+      "Dependency resolution (children before parent)"
+    ],
+    "advantages": [
+      "Children are processed before the parent, ideal for bottom-up work",
+      "Safe order for deleting tree nodes",
+      "Simple recursive code, O(n) time"
+    ],
+    "disadvantages": [
+      "Output of a BST is not sorted",
+      "Recursion needs O(h) stack space",
+      "Root is visited last, so it is unsuitable for top-down tasks"
+    ],
+    "aim": "To write a C program to implement the postorder traversal operation on a Binary Search Tree.",
+    "algorithm": [
+      "Start. Build the BST by inserting the n input values.",
+      "Call postorder(root).",
+      "In postorder(root): if root != NULL, call postorder(root->left) (Left).",
+      "Call postorder(root->right) (Right).",
+      "Display root->data (Root).",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\nstruct Node *newNode(int x) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    n->data = x;\n    n->left = n->right = NULL;\n    return n;\n}\nstruct Node *insert(struct Node *root, int x) {\n    if (root == NULL) return newNode(x);\n    if (x < root->data)\n        root->left = insert(root->left, x);\n    else if (x > root->data)\n        root->right = insert(root->right, x);\n    else\n        printf(\"Duplicate value %d ignored\\n\", x);\n    return root;\n}\nvoid postorder(struct Node *root) {\n    if (root != NULL) {\n        postorder(root->left);\n        postorder(root->right);\n        printf(\"%d \", root->data);\n    }\n}\nint main() {\n    struct Node *root = NULL;\n    int n, i, x;\n    printf(\"Enter number of nodes: \");\n    scanf(\"%d\", &n);\n    printf(\"Enter %d values: \", n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        root = insert(root, x);\n    }\n    printf(\"Postorder traversal (Left-Right-Root): \");\n    postorder(root);\n    printf(\"\\n\");\n    return 0;\n}",
+    "sampleOutput": "Enter number of nodes: 7\nEnter 7 values: 50 30 70 20 40 60 80\nPostorder traversal (Left-Right-Root): 20 40 30 60 80 70 50",
+    "result": "The program was compiled and executed. For the values 50 30 70 20 40 60 80 the postorder traversal (Left-Right-Root) displayed 20 40 30 60 80 70 50. Thus postorder traversal of a BST was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "Are Preorder, Inorder, and Postorder Breadth-First or Depth-First traversals?", "a": "All three are Depth-First Search (DFS) traversals."},
+      {"q": "What is the visiting sequence in Postorder traversal?", "a": "Left -> Right -> Root."},
+      {"q": "Which real-world task naturally uses Postorder?", "a": "Deleting a directory tree or computing total folder disk size."},
+      {"q": "What happens when postorder(NULL) is called?", "a": "The condition if (root != NULL) is false, so the function returns immediately."},
+      {"q": "Is the output of Postorder on a BST sorted?", "a": "No, only Inorder traversal produces sorted output for a BST."}
+    ]
+  },
+  {
+    "id": "Q12B",
+    "questionNumber": "Q12 (B)",
+    "title": "BST Root-Left-Right (Preorder) - Employee IDs",
+    "category": "Binary Search Tree",
+    "originalQuestion": "A company stores employee ID numbers in a Binary Search Tree (BST) and wants to display them in Root–Left–Right order. Write a C program to implement Traversal on the BST and display all employee IDs.",
+    "logic": "Root-Left-Right order is Preorder traversal: visit the Root, then Left subtree, then Right subtree.",
+    "complexity": "Time O(n)",
+    "keywords": ["bst", "preorder", "root-left-right", "employee ids", "traversal", "q12b", "q12 b"],
+    "definition": "Preorder traversal visits the nodes of a binary tree in the order Root - Left subtree - Right subtree (NLR). The root of every subtree is processed before its children.",
+    "whyWeNeedIt": "When a parent must be handled before its children - copying a tree, printing a hierarchy from top to bottom, creating prefix expressions - preorder is the natural order.",
+    "realTimeExample": "Listing an organisation chart: a manager's ID is printed first, followed by the employees on the left branch and then those on the right branch under that manager - top-down, Root-Left-Right order.",
+    "applications": [
+      "Creating a copy of a tree",
+      "Prefix expression of an expression tree",
+      "Saving / serialising a tree structure",
+      "Printing organisation charts or folder structures top-down"
+    ],
+    "advantages": [
+      "Root is visited first, good for top-down processing",
+      "Preorder with the BST insertion rule can rebuild the same tree",
+      "Simple recursive code, O(n) time"
+    ],
+    "disadvantages": [
+      "Output of a BST is not sorted",
+      "Recursion needs O(h) stack space",
+      "All nodes must be visited"
+    ],
+    "aim": "To write a C program to implement Root-Left-Right (preorder) traversal on a BST and display all employee IDs.",
+    "algorithm": [
+      "Start. Build the BST by inserting the n employee IDs.",
+      "Call preorder(root).",
+      "In preorder(root): if root != NULL, display root->data (Root).",
+      "Call preorder(root->left) (Left).",
+      "Call preorder(root->right) (Right).",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\nstruct Node *newNode(int x) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    n->data = x;\n    n->left = n->right = NULL;\n    return n;\n}\nstruct Node *insert(struct Node *root, int x) {\n    if (root == NULL) return newNode(x);\n    if (x < root->data)\n        root->left = insert(root->left, x);\n    else if (x > root->data)\n        root->right = insert(root->right, x);\n    else\n        printf(\"Duplicate value %d ignored\\n\", x);\n    return root;\n}\nvoid preorder(struct Node *root) {\n    if (root != NULL) {\n        printf(\"%d \", root->data);\n        preorder(root->left);\n        preorder(root->right);\n    }\n}\nint main() {\n    struct Node *root = NULL;\n    int n, i, x;\n    printf(\"Enter number of employees: \");\n    scanf(\"%d\", &n);\n    printf(\"Enter %d values: \", n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        root = insert(root, x);\n    }\n    printf(\"Employee IDs in Root-Left-Right order: \");\n    preorder(root);\n    printf(\"\\n\");\n    return 0;\n}",
+    "sampleOutput": "Enter number of employees: 7\nEnter 7 values: 50 30 70 20 40 60 80\nEmployee IDs in Root-Left-Right order: 50 30 20 40 70 60 80",
+    "result": "The program was compiled and executed. For the employee IDs 50 30 70 20 40 60 80 the Root-Left-Right traversal displayed 50 30 20 40 70 60 80. Thus preorder traversal of a BST was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "Which traversal corresponds to Root-Left-Right?", "a": "Preorder traversal (NLR)."},
+      {"q": "If Preorder is implemented iteratively without recursion, which data structure is used?", "a": "A Stack."},
+      {"q": "How many NULL pointers exist in a binary tree with n nodes?", "a": "There are always n + 1 NULL child pointers."},
+      {"q": "What is the maximum number of nodes at level L (root at level 0)?", "a": "2^L nodes."},
+      {"q": "What is the time complexity of Preorder traversal on n employee IDs?", "a": "O(n)."}
+    ]
+  },
+  {
+    "id": "Q13A",
+    "questionNumber": "Q13 (A)",
+    "title": "BST Search - Book ID",
+    "category": "Binary Search Tree",
+    "originalQuestion": "A library maintains book identification numbers in a Binary Search Tree (BST) to enable efficient searching. Each book ID is stored as a node in the BST, following the BST property. Write a C program to search for a given Book ID in the BST and display whether the book is found or not found.",
+    "logic": "Recursive BST search using the BST property (left < root < right). Print found if a matching node is reached, otherwise not found.",
+    "complexity": "Average O(log n), Worst O(n)",
+    "keywords": ["bst", "search", "book id", "library", "binary search tree", "q13a", "q13 a"],
+    "definition": "Searching in a BST uses the ordering property. The key is compared with the root: if equal the search is successful; if smaller the search continues in the left subtree; if larger in the right subtree. Reaching a NULL pointer means the key is not present.",
+    "whyWeNeedIt": "Each comparison removes one whole subtree from consideration, so a search needs far fewer comparisons than a linear scan - about log n comparisons for a balanced tree.",
+    "realTimeExample": "At a library kiosk the user types a book ID. The system compares it with the root book ID and moves left for smaller IDs or right for larger IDs until the book is found, or reports that the book is not in the library.",
+    "applications": [
+      "Searching records by ID in database indexes",
+      "Look-ups in dictionaries and symbol tables",
+      "Checking membership in ordered sets",
+      "Library and inventory catalogue search"
+    ],
+    "advantages": [
+      "Average time O(log n)",
+      "Simple recursive logic",
+      "Works efficiently on dynamic data"
+    ],
+    "disadvantages": [
+      "Worst case O(n) when the tree is skewed",
+      "Needs extra pointer memory",
+      "Recursive version uses stack space"
+    ],
+    "aim": "To write a C program to search for a given Book ID in a Binary Search Tree and display whether the book is found or not found.",
+    "algorithm": [
+      "Start. Build the BST by inserting the n book IDs.",
+      "Read the Book ID (key) to search.",
+      "Call search(root, key).",
+      "In search(root, key): if root == NULL or root->data == key, return root.",
+      "If key < root->data, return search(root->left, key); otherwise return search(root->right, key).",
+      "If the result is not NULL display 'Book ID is FOUND'; otherwise display 'Book ID is NOT FOUND'.",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\nstruct Node *newNode(int x) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    n->data = x;\n    n->left = n->right = NULL;\n    return n;\n}\nstruct Node *insert(struct Node *root, int x) {\n    if (root == NULL) return newNode(x);\n    if (x < root->data)\n        root->left = insert(root->left, x);\n    else if (x > root->data)\n        root->right = insert(root->right, x);\n    else\n        printf(\"Duplicate value %d ignored\\n\", x);\n    return root;\n}\nstruct Node *search(struct Node *root, int key) {\n    if (root == NULL || root->data == key)\n        return root;\n    if (key < root->data)\n        return search(root->left, key);\n    return search(root->right, key);\n}\nint main() {\n    struct Node *root = NULL;\n    int n, i, x, key;\n    printf(\"Enter number of books: \");\n    scanf(\"%d\", &n);\n    printf(\"Enter %d values: \", n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        root = insert(root, x);\n    }\n    printf(\"Enter Book ID to search: \");\n    scanf(\"%d\", &key);\n    if (search(root, key) != NULL)\n        printf(\"Book ID %d is FOUND in the BST\\n\", key);\n    else\n        printf(\"Book ID %d is NOT FOUND in the BST\\n\", key);\n    return 0;\n}",
+    "sampleOutput": "Enter number of books: 7\nEnter 7 values: 50 30 70 20 40 60 80\nEnter Book ID to search: 45\nBook ID 45 is NOT FOUND in the BST",
+    "result": "The program was compiled and executed. In the BST built from 50 30 70 20 40 60 80, the search for Book ID 45 displayed 'Book ID 45 is NOT FOUND in the BST'. Thus searching a Book ID in a BST was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "Which path is taken when searching for 45 in the BST (50, 30, 70, 20, 40, 60, 80)?", "a": "50 (go left, 45 < 50) -> 30 (go right, 45 > 30) -> 40 (go right, 45 > 40) -> NULL (not found)."},
+      {"q": "How can a BST be kept balanced to guarantee O(log n) search?", "a": "By using self-balancing trees like AVL Trees or Red-Black Trees."},
+      {"q": "What is the minimum number of comparisons in BST search?", "a": "1 comparison, when the searched Book ID is at the root."},
+      {"q": "Why does search() check root == NULL before root->data == key?", "a": "Because of short-circuit evaluation in ||; checking root == NULL first avoids dereferencing a NULL pointer."},
+      {"q": "How does BST search compare to Binary Search on an array?", "a": "Both give O(log n) search, but BST also supports O(log n) average insertions and deletions without shifting."}
+    ]
+  },
+  {
+    "id": "Q13B",
+    "questionNumber": "Q13 (B)",
+    "title": "BST Inorder Traversal",
+    "category": "Binary Search Tree",
+    "originalQuestion": "Write a C program to implement inorder traversal operation on Binary Search Tree.",
+    "logic": "Inorder traversal: visit Left subtree, then Root, then Right subtree. Output of a BST is sorted ascending.",
+    "complexity": "Time O(n)",
+    "keywords": ["bst", "inorder", "traversal", "sorted", "left-root-right", "q13b", "q13 b"],
+    "definition": "Inorder traversal visits the nodes of a binary tree in the order Left subtree - Root - Right subtree (LNR). For a Binary Search Tree it always produces the values in ascending (sorted) order.",
+    "whyWeNeedIt": "A tree is not linear, so a rule is needed to visit all its nodes exactly once. Inorder traversal is the rule that gives a BST's data in sorted order without a separate sorting step.",
+    "realTimeExample": "Displaying the names in a contact list in alphabetical order: if the contacts are kept in a BST, visiting the left side, the current contact and then the right side lists them in sorted order automatically.",
+    "applications": [
+      "Displaying BST data in ascending order",
+      "Checking whether a binary tree is a valid BST",
+      "Finding the k-th smallest element and range queries",
+      "Converting a BST to a sorted list"
+    ],
+    "advantages": [
+      "Produces sorted output from a BST automatically",
+      "Simple recursive code",
+      "Visits every node exactly once - O(n)"
+    ],
+    "disadvantages": [
+      "Recursion uses O(h) stack space (h = height)",
+      "The whole tree must be traversed even to read a few values",
+      "Does not give the tree structure (cannot rebuild the tree alone)"
+    ],
+    "aim": "To write a C program to implement the inorder traversal operation on a Binary Search Tree.",
+    "algorithm": [
+      "Start. Build the BST by inserting the n input values.",
+      "Call inorder(root).",
+      "In inorder(root): if root != NULL, call inorder(root->left) (Left).",
+      "Display root->data (Root).",
+      "Call inorder(root->right) (Right).",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\nstruct Node *newNode(int x) {\n    struct Node *n = (struct Node *)malloc(sizeof(struct Node));\n    n->data = x;\n    n->left = n->right = NULL;\n    return n;\n}\nstruct Node *insert(struct Node *root, int x) {\n    if (root == NULL) return newNode(x);\n    if (x < root->data)\n        root->left = insert(root->left, x);\n    else if (x > root->data)\n        root->right = insert(root->right, x);\n    else\n        printf(\"Duplicate value %d ignored\\n\", x);\n    return root;\n}\nvoid inorder(struct Node *root) {\n    if (root != NULL) {\n        inorder(root->left);\n        printf(\"%d \", root->data);\n        inorder(root->right);\n    }\n}\nint main() {\n    struct Node *root = NULL;\n    int n, i, x;\n    printf(\"Enter number of nodes: \");\n    scanf(\"%d\", &n);\n    printf(\"Enter %d values: \", n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        root = insert(root, x);\n    }\n    printf(\"Inorder traversal (Left-Root-Right): \");\n    inorder(root);\n    printf(\"\\n\");\n    return 0;\n}",
+    "sampleOutput": "Enter number of nodes: 7\nEnter 7 values: 50 30 70 20 40 60 80\nInorder traversal (Left-Root-Right): 20 30 40 50 60 70 80",
+    "result": "The program was compiled and executed. For the values 50 30 70 20 40 60 80 the inorder traversal (Left-Root-Right) displayed 20 30 40 50 60 70 80, a sorted sequence. Thus inorder traversal of a BST was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What are the three standard depth-first traversals of a binary tree?", "a": "Inorder (LNR), Preorder (NLR), and Postorder (LRN)."},
+      {"q": "How can you verify if a binary tree is a valid BST using traversal?", "a": "Perform an Inorder traversal and check whether the resulting sequence is strictly increasing."},
+      {"q": "What is the first node visited in Inorder traversal?", "a": "The leftmost node (the minimum element in a BST)."},
+      {"q": "What is the last node visited in Inorder traversal?", "a": "The rightmost node (the maximum element in a BST)."},
+      {"q": "What is the space complexity of recursive Inorder traversal?", "a": "O(h) due to the recursion stack, where h is the height of the tree."}
+    ]
+  },
+  {
+    "id": "Q14A",
+    "questionNumber": "Q14 (A)",
+    "title": "Bubble Sort",
+    "category": "Sorting",
+    "originalQuestion": "Write a C program to implement Bubble Sort technique.",
+    "logic": "Repeatedly compare adjacent elements and swap if out of order; the largest element bubbles to the end each pass. A swapped flag stops early if sorted.",
+    "complexity": "Best O(n), Avg/Worst O(n^2)",
+    "keywords": ["bubble sort", "sorting", "swapped", "adjacent", "stable", "q14a", "q14 a"],
+    "definition": "Bubble Sort is a simple comparison-based sorting technique. It repeatedly compares adjacent elements and swaps them if they are in the wrong order; after each pass the largest remaining element 'bubbles' to the end of the array. A 'swapped' flag stops the algorithm early if a pass makes no swaps.",
+    "whyWeNeedIt": "Sorted data is required for binary search, reports and ranking. Bubble sort is the easiest sorting algorithm to understand and is the first step in learning the idea of sorting, comparisons and swaps.",
+    "realTimeExample": "Arranging students in a line by height: the teacher compares two neighbouring students and exchanges them if the taller one stands in front. After one round the tallest student has moved to the end, like a bubble rising to the surface.",
+    "applications": [
+      "Teaching sorting concepts",
+      "Sorting very small lists",
+      "Checking whether a list is already sorted (flag version)",
+      "Nearly sorted data where only a few swaps are needed"
+    ],
+    "advantages": [
+      "Very simple to understand and code",
+      "In-place - needs only O(1) extra memory",
+      "Stable sort; best case O(n) with the swapped flag"
+    ],
+    "disadvantages": [
+      "Average and worst time O(n²) - very slow for large data",
+      "Makes a large number of swaps",
+      "Practically replaced by faster algorithms like quick sort and merge sort"
+    ],
+    "aim": "To write a C program to sort an array in ascending order using the Bubble Sort technique.",
+    "algorithm": [
+      "Start.",
+      "Read n and the n elements into the array a[0..n-1].",
+      "Repeat for i = 0 to n - 2: set swapped = 0.",
+      "Repeat for j = 0 to n - i - 2: if a[j] > a[j + 1], swap a[j] and a[j + 1] and set swapped = 1.",
+      "If swapped == 0 after the inner loop, the array is already sorted - break.",
+      "Display the sorted array.",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\nint main() {\n    int n, i, j, temp, swapped;\n    printf(\"Enter number of elements: \");\n    scanf(\"%d\", &n);\n    int a[n];\n    printf(\"Enter %d elements: \", n);\n    for (i = 0; i < n; i++)\n        scanf(\"%d\", &a[i]);\n    for (i = 0; i < n - 1; i++) {\n        swapped = 0;\n        for (j = 0; j < n - i - 1; j++) {\n            if (a[j] > a[j + 1]) {\n                temp = a[j];\n                a[j] = a[j + 1];\n                a[j + 1] = temp;\n                swapped = 1;\n            }\n        }\n        if (!swapped)\n            break;\n    }\n    printf(\"Sorted array (Bubble Sort): \");\n    for (i = 0; i < n; i++)\n        printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}",
+    "sampleOutput": "Enter number of elements: 7\nEnter 7 elements: 64 25 12 22 11 90 5\nSorted array (Bubble Sort): 5 11 12 22 25 64 90",
+    "result": "The program was compiled and executed. The input 64 25 12 22 11 90 5 was sorted into 5 11 12 22 25 64 90 using Bubble Sort. Thus Bubble Sort was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What is the purpose of the 'swapped' flag in Bubble Sort?", "a": "It detects if no swaps occurred during a pass, allowing early exit when the array is already sorted (giving O(n) best-case time)."},
+      {"q": "Why does the inner loop run up to n - i - 1?", "a": "Because after each pass i, the i largest elements are already placed in their final positions at the end."},
+      {"q": "Is Bubble Sort a stable and in-place sorting algorithm?", "a": "Yes, it is both stable (preserves relative order of equal keys) and in-place (O(1) extra space)."},
+      {"q": "What is the worst-case time complexity of Bubble Sort?", "a": "O(n²), when the array is sorted in reverse order."},
+      {"q": "How many passes at most does Bubble Sort take for n elements?", "a": "At most n - 1 passes."}
+    ]
+  },
+  {
+    "id": "Q14B",
+    "questionNumber": "Q14 (B)",
+    "title": "Selection Sort",
+    "category": "Sorting",
+    "originalQuestion": "Write a C program to implement Selection Sort technique.",
+    "logic": "In each pass find the minimum of the unsorted part and swap it into the next position of the sorted part.",
+    "complexity": "O(n^2) in all cases",
+    "keywords": ["selection sort", "sorting", "minimum", "in-place", "q14b", "q14 b"],
+    "definition": "Selection Sort divides the array into a sorted part and an unsorted part. In every pass it selects the minimum element of the unsorted part and swaps it into the next position of the sorted part.",
+    "whyWeNeedIt": "It performs at most n-1 swaps, which is useful when writing to memory is expensive, and it is an easy way to learn the 'select and place' approach to sorting.",
+    "realTimeExample": "Arranging exam papers by roll number: scan the whole pile, pick the paper with the smallest roll number and place it first; then pick the smallest from the remaining pile and place it second, and so on.",
+    "applications": [
+      "Sorting small lists",
+      "Systems where memory writes/swaps are costly (e.g., flash memory)",
+      "Teaching the idea of finding minimum / maximum",
+      "Selecting the first k smallest elements"
+    ],
+    "advantages": [
+      "Simple logic and code",
+      "Maximum of n-1 swaps - fewer swaps than bubble sort",
+      "In-place; no extra memory needed"
+    ],
+    "disadvantages": [
+      "Always O(n²) comparisons, even for sorted input",
+      "Not stable (equal elements may change order)",
+      "Not suitable for large data"
+    ],
+    "aim": "To write a C program to sort an array in ascending order using the Selection Sort technique.",
+    "algorithm": [
+      "Start.",
+      "Read n and the n elements into the array a[0..n-1].",
+      "Repeat for i = 0 to n - 2: set min = i.",
+      "Repeat for j = i + 1 to n - 1: if a[j] < a[min], set min = j.",
+      "If min != i, swap a[i] and a[min].",
+      "Display the sorted array.",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\nint main() {\n    int n, i, j, min, temp;\n    printf(\"Enter number of elements: \");\n    scanf(\"%d\", &n);\n    int a[n];\n    printf(\"Enter %d elements: \", n);\n    for (i = 0; i < n; i++)\n        scanf(\"%d\", &a[i]);\n    for (i = 0; i < n - 1; i++) {\n        min = i;\n        for (j = i + 1; j < n; j++)\n            if (a[j] < a[min])\n                min = j;\n        if (min != i) {\n            temp = a[i];\n            a[i] = a[min];\n            a[min] = temp;\n        }\n    }\n    printf(\"Sorted array (Selection Sort): \");\n    for (i = 0; i < n; i++)\n        printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}",
+    "sampleOutput": "Enter number of elements: 7\nEnter 7 elements: 64 25 12 22 11 90 5\nSorted array (Selection Sort): 5 11 12 22 25 64 90",
+    "result": "The program was compiled and executed. The input 64 25 12 22 11 90 5 was sorted into 5 11 12 22 25 64 90 using Selection Sort. Thus Selection Sort was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "What is the time complexity of Selection Sort in the best case?", "a": "Still O(n²), because it always scans the entire unsorted part to confirm the minimum."},
+      {"q": "What is the maximum number of swaps performed by Selection Sort?", "a": "At most n - 1 swaps, which is fewer than Bubble Sort."},
+      {"q": "Is Selection Sort stable?", "a": "No, standard Selection Sort is not stable because long-distance swaps can reorder equal elements."},
+      {"q": "What is the space complexity of Selection Sort?", "a": "O(1) since it sorts in-place."},
+      {"q": "Why do we check if (min != i) before swapping?", "a": "To avoid an unnecessary self-swap when a[i] is already the minimum."}
+    ]
+  },
+  {
+    "id": "Q15A",
+    "questionNumber": "Q15 (A)",
+    "title": "Insertion Sort",
+    "category": "Sorting",
+    "originalQuestion": "Write a C program to implement Insertion Sort technique.",
+    "logic": "Take each element as key and insert it into its correct place in the sorted left part by shifting larger elements one position right.",
+    "complexity": "Best O(n), Avg/Worst O(n^2)",
+    "keywords": ["insertion sort", "sorting", "adaptive", "stable", "key", "q15a", "q15 a"],
+    "definition": "Insertion Sort builds the sorted array one element at a time. Each element (key) is taken and inserted into its correct place in the already sorted left part by shifting the larger elements one position to the right.",
+    "whyWeNeedIt": "It is very efficient for small or almost sorted data and can sort data as it arrives. It is also the basis of Shell sort and is used inside advanced hybrid sorting methods.",
+    "realTimeExample": "Arranging playing cards in your hand: you pick up one new card at a time and slide it into its correct place among the cards that are already in order, shifting the larger cards one place to the right.",
+    "applications": [
+      "Sorting small arrays and nearly sorted data",
+      "Arranging playing cards in hand",
+      "Online sorting where elements arrive one by one",
+      "Used inside hybrid algorithms such as Timsort and for small partitions in quick sort"
+    ],
+    "advantages": [
+      "Simple and efficient for small data",
+      "Best case O(n) for sorted input (adaptive)",
+      "Stable and in-place; can sort data as it arrives"
+    ],
+    "disadvantages": [
+      "Average and worst time O(n²)",
+      "Many shifts needed for reverse-ordered data",
+      "Not suitable for large unsorted arrays"
+    ],
+    "aim": "To write a C program to sort an array in ascending order using the Insertion Sort technique.",
+    "algorithm": [
+      "Start.",
+      "Read n and the n elements into the array a[0..n-1].",
+      "Repeat for i = 1 to n - 1: set key = a[i] and j = i - 1.",
+      "While j >= 0 and a[j] > key: set a[j + 1] = a[j] and decrement j.",
+      "Set a[j + 1] = key.",
+      "Display the sorted array.",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\nint main() {\n    int n, i, j, key;\n    printf(\"Enter number of elements: \");\n    scanf(\"%d\", &n);\n    int a[n];\n    printf(\"Enter %d elements: \", n);\n    for (i = 0; i < n; i++)\n        scanf(\"%d\", &a[i]);\n    for (i = 1; i < n; i++) {\n        key = a[i];\n        j = i - 1;\n        while (j >= 0 && a[j] > key) {\n            a[j + 1] = a[j];\n            j--;\n        }\n        a[j + 1] = key;\n    }\n    printf(\"Sorted array (Insertion Sort): \");\n    for (i = 0; i < n; i++)\n        printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}",
+    "sampleOutput": "Enter number of elements: 7\nEnter 7 elements: 64 25 12 22 11 90 5\nSorted array (Insertion Sort): 5 11 12 22 25 64 90",
+    "result": "The program was compiled and executed. The input 64 25 12 22 11 90 5 was sorted into 5 11 12 22 25 64 90 using Insertion Sort. Thus Insertion Sort was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "Why does the outer loop of Insertion Sort start at i = 1?", "a": "Because a single element at index 0 is already considered sorted."},
+      {"q": "What is the best-case time complexity of Insertion Sort and when does it occur?", "a": "O(n), when the array is already sorted (the inner while loop runs 0 shifts per element)."},
+      {"q": "Why is Insertion Sort called an adaptive and online algorithm?", "a": "Adaptive because it runs faster on nearly sorted input; online because it can sort elements as they arrive one by one."},
+      {"q": "Is Insertion Sort stable?", "a": "Yes, because shifting only happens when a[j] > key (strictly greater)."},
+      {"q": "When does Insertion Sort perform worst?", "a": "When the input is sorted in descending (reverse) order, taking O(n²) time."}
+    ]
+  },
+  {
+    "id": "Q15B",
+    "questionNumber": "Q15 (B)",
+    "title": "Shell Sort",
+    "category": "Sorting",
+    "originalQuestion": "Write a C program to implement Shell Sort technique.",
+    "logic": "Start with gap = n/2 and do gapped insertion sort; halve the gap each round until gap = 1 (final pass is plain insertion sort).",
+    "complexity": "Avg about O(n^1.5), Worst O(n^2)",
+    "keywords": ["shell sort", "sorting", "gap", "diminishing increment", "insertion sort", "q15b", "q15 b"],
+    "definition": "Shell Sort is an improved form of insertion sort. It first sorts elements that are far apart (a gap apart, starting with gap = n/2) using gapped insertion sort, then keeps reducing the gap by half until it becomes 1, when the last pass is a normal insertion sort on an almost sorted array.",
+    "whyWeNeedIt": "Insertion sort moves an element only one position at a time. By allowing long-distance moves in the early passes, Shell sort makes the array nearly sorted quickly and so is much faster than the O(n²) simple sorts on medium-sized data.",
+    "realTimeExample": "Sorting a big pile of answer sheets: first compare and arrange sheets that are far apart (for example every 3rd sheet), which quickly puts the pile roughly in order; then reduce the distance step by step until adjacent sheets are arranged - the final fine adjustment.",
+    "applications": [
+      "Sorting medium-sized arrays where simplicity is needed",
+      "Embedded systems with limited memory (no recursion, no extra array)",
+      "Used in some library and kernel sort routines",
+      "As an improvement over insertion sort"
+    ],
+    "advantages": [
+      "Faster than bubble, selection and insertion sort for medium data",
+      "In-place; needs no extra memory and no recursion",
+      "Simple code, adaptive for nearly sorted data"
+    ],
+    "disadvantages": [
+      "Not stable",
+      "Time complexity depends on the gap sequence (worst O(n²) for n/2 gaps)",
+      "Slower than quick sort / merge sort on large data"
+    ],
+    "aim": "To write a C program to sort an array in ascending order using the Shell Sort technique.",
+    "algorithm": [
+      "Start.",
+      "Read n and the n elements into the array a[0..n-1].",
+      "Set gap = n / 2.",
+      "Repeat while gap > 0: for i = gap to n - 1, set temp = a[i] and j = i.",
+      "While j >= gap and a[j - gap] > temp: set a[j] = a[j - gap] and j = j - gap.",
+      "Set a[j] = temp.",
+      "Reduce the gap: gap = gap / 2 and repeat from step 4.",
+      "Display the sorted array.",
+      "Stop."
+    ],
+    "code": "#include <stdio.h>\nint main() {\n    int n, i, j, gap, temp;\n    printf(\"Enter number of elements: \");\n    scanf(\"%d\", &n);\n    int a[n];\n    printf(\"Enter %d elements: \", n);\n    for (i = 0; i < n; i++)\n        scanf(\"%d\", &a[i]);\n    for (gap = n / 2; gap > 0; gap /= 2) {\n        for (i = gap; i < n; i++) {\n            temp = a[i];\n            for (j = i; j >= gap && a[j - gap] > temp; j -= gap)\n                a[j] = a[j - gap];\n            a[j] = temp;\n        }\n    }\n    printf(\"Sorted array (Shell Sort): \");\n    for (i = 0; i < n; i++)\n        printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}",
+    "sampleOutput": "Enter number of elements: 7\nEnter 7 elements: 64 25 12 22 11 90 5\nSorted array (Shell Sort): 5 11 12 22 25 64 90",
+    "result": "The program was compiled and executed. The input 64 25 12 22 11 90 5 was sorted into 5 11 12 22 25 64 90 using Shell Sort (gaps 3, 1). Thus Shell Sort was implemented successfully.",
+    "vivaQuestions": [
+      {"q": "Who invented Shell Sort and what is its other name?", "a": "Donald Shell (1959); it is also called Diminishing Increment Sort."},
+      {"q": "How is Shell Sort an improvement over Insertion Sort?", "a": "By comparing elements separated by a gap first, it moves out-of-place items across long distances quickly before the final gap = 1 pass."},
+      {"q": "What happens in the final pass when gap == 1?", "a": "It performs standard Insertion Sort on an array that is already nearly sorted."},
+      {"q": "Is Shell Sort stable?", "a": "No, because elements are swapped/shifted across gaps, which can change the relative order of equal keys."},
+      {"q": "What is the space complexity of Shell Sort?", "a": "O(1) constant auxiliary space (in-place and iterative)."}
+    ]
+  }
+]

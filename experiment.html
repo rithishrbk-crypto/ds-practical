@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment Detail — DS Practical Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">&lt;/&gt;</span>
+        <span class="brand-text">DS Practical <span class="accent-text">Hub</span></span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#all-experiments" class="nav-link active">All Experiments</a>
+        <a href="bookmarks.html" class="nav-link">
+          Bookmarks <span class="nav-badge" id="navBookmarkCount">0</span>
+        </a>
+        <a href="index.html#about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container detail-page-main">
+    <!-- Top Utility Bar -->
+    <div class="detail-topbar">
+      <a href="index.html#all-experiments" class="btn btn-secondary btn-sm">← Back to Experiments</a>
+      <div class="detail-topbar-actions">
+        <button type="button" id="bookmarkToggleBtn" class="btn btn-outline btn-sm">
+          ☆ Bookmark
+        </button>
+        <div class="prev-next-compact">
+          <a href="#" id="topPrevBtn" class="btn btn-secondary btn-sm">← Prev</a>
+          <a href="#" id="topNextBtn" class="btn btn-secondary btn-sm">Next →</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="experimentNotFound" class="empty-state glass-card hidden">
+      <div class="empty-icon">⚠️</div>
+      <h2>Experiment Not Found</h2>
+      <p>We couldn't locate that experiment ID. Please pick an experiment from the dashboard.</p>
+      <a href="index.html" class="btn btn-primary">Go to Homepage</a>
+    </div>
+
+    <div id="experimentLayout" class="detail-layout">
+      <!-- Sticky Sidebar Navigation -->
+      <aside class="detail-sidebar glass-card" aria-label="Experiment sections">
+        <div class="sidebar-title">Quick Jump</div>
+        <nav class="sidebar-nav" id="sidebarNav">
+          <a href="#sec-details" class="sidebar-link active">Experiment Details</a>
+          <a href="#sec-theory" class="sidebar-link">Theory</a>
+          <a href="#sec-aim" class="sidebar-link">Aim</a>
+          <a href="#sec-algorithm" class="sidebar-link">Algorithm</a>
+          <a href="#sec-program" class="sidebar-link">C Program</a>
+          <a href="#sec-output" class="sidebar-link">Sample Output</a>
+          <a href="#sec-result" class="sidebar-link">Result</a>
+          <a href="#sec-viva" class="sidebar-link">Viva Questions</a>
+        </nav>
+      </aside>
+
+      <!-- Main Reading Pane -->
+      <article class="detail-content">
+        <!-- 1. Experiment Details -->
+        <section id="sec-details" class="detail-card glass-card">
+          <div class="exp-meta-row">
+            <span class="q-badge" id="expQNo">Q1 (A)</span>
+            <span class="cat-badge" id="expCategory">Category</span>
+          </div>
+          <h1 class="detail-title" id="expTitle">Loading Experiment...</h1>
+          <div class="question-box">
+            <div class="box-label">Original Question</div>
+            <p id="expQuestion"></p>
+          </div>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Logic</span>
+              <p id="expLogic"></p>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Complexity</span>
+              <p id="expComplexity" class="complexity-text"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Theory -->
+        <section id="sec-theory" class="detail-card glass-card">
+          <h2 class="card-heading">Theory &amp; Concepts</h2>
+
+          <div class="theory-block">
+            <h3>1. Definition</h3>
+            <p id="expDefinition"></p>
+          </div>
+
+          <div class="theory-block">
+            <h3>2. Why We Need It</h3>
+            <p id="expNeed"></p>
+          </div>
+
+          <div class="theory-block">
+            <h3>3. Real-Time Example</h3>
+            <p id="expExample"></p>
+          </div>
+
+          <div class="theory-block">
+            <h3>4. Applications</h3>
+            <ul id="expApplications" class="styled-list"></ul>
+          </div>
+
+          <div class="theory-block">
+            <h3>5. Advantages &amp; Disadvantages</h3>
+            <div class="pros-cons-grid">
+              <div class="pros-box">
+                <h4>Advantages</h4>
+                <ul id="expAdvantages"></ul>
+              </div>
+              <div class="cons-box">
+                <h4>Disadvantages</h4>
+                <ul id="expDisadvantages"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Aim -->
+        <section id="sec-aim" class="detail-card glass-card">
+          <h2 class="card-heading">6. Aim</h2>
+          <p id="expAim" class="aim-text"></p>
+        </section>
+
+        <!-- 4. Algorithm -->
+        <section id="sec-algorithm" class="detail-card glass-card">
+          <h2 class="card-heading">7. Algorithm</h2>
+          <ol id="expAlgorithm" class="algorithm-list"></ol>
+        </section>
+
+        <!-- 5. Program -->
+        <section id="sec-program" class="detail-card glass-card">
+          <div class="code-header">
+            <h2 class="card-heading">8. Complete C Program</h2>
+            <div class="copy-controls">
+              <span id="copyStatus" class="copy-status hidden">Copied successfully!</span>
+              <button type="button" id="copyCodeBtn" class="btn btn-primary btn-sm">
+                📋 COPY CODE
+              </button>
+            </div>
+          </div>
+          <div class="code-container">
+            <pre class="line-numbers"><code id="expCode" class="language-c"></code></pre>
+          </div>
+        </section>
+
+        <!-- 6. Sample Output -->
+        <section id="sec-output" class="detail-card glass-card">
+          <h2 class="card-heading">Sample Output</h2>
+          <pre id="expOutput" class="terminal-output"></pre>
+        </section>
+
+        <!-- 7. Result -->
+        <section id="sec-result" class="detail-card glass-card">
+          <h2 class="card-heading">9. Result</h2>
+          <p id="expResult"></p>
+        </section>
+
+        <!-- 8. Viva Questions -->
+        <section id="sec-viva" class="detail-card glass-card">
+          <div class="viva-header">
+            <div>
+              <h2 class="card-heading">Viva Questions &amp; Answers</h2>
+              <p class="viva-disclaimer">Supplementary practice questions for college practical examination preparation.</p>
+            </div>
+            <button type="button" id="toggleAllVivaBtn" class="btn btn-secondary btn-sm">Expand All</button>
+          </div>
+          <div id="vivaAccordion" class="viva-list"></div>
+        </section>
+
+        <!-- Bottom Prev / Next Navigation -->
+        <nav class="bottom-pagination" aria-label="Experiment navigation">
+          <a href="#" id="bottomPrevLink" class="page-nav-card glass-card">
+            <span class="page-nav-dir">← Previous Experiment</span>
+            <span class="page-nav-title" id="bottomPrevTitle">—</span>
+          </a>
+          <a href="#" id="bottomNextLink" class="page-nav-card glass-card align-right">
+            <span class="page-nav-dir">Next Experiment →</span>
+            <span class="page-nav-title" id="bottomNextTitle">—</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>DS Practical Hub</strong> — Data Structures using C (SET-01)</p>
+      <p class="footer-note">Designed for fast exam-time lookup &amp; revision.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-clike.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+  <script src="js/bookmarks.js"></script>
+  <script src="js/experiments.js"></script>
+  <script src="js/experiment-page.js"></script>
+</body>
+</html>
+```
+
+---

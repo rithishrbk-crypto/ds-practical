@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS Practical Hub — Data Structures using C</title>
+  <meta name="description" content="Quick-access Data Structures using C practical programs, algorithms, theory, outputs, and viva questions for college practical exams." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">&lt;/&gt;</span>
+        <span class="brand-text">DS Practical <span class="accent-text">Hub</span></span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="#all-experiments" class="nav-link">All Experiments</a>
+        <a href="bookmarks.html" class="nav-link">
+          Bookmarks <span class="nav-badge" id="navBookmarkCount">0</span>
+        </a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-pill">SET-01 • Data Structures using C</div>
+        <h1 class="hero-title">Your Practical. <span class="gradient-text">One Click Away.</span></h1>
+        <p class="hero-subtitle">All your Data Structures practical programs, organized in one place.</p>
+
+        <!-- Instant Search -->
+        <div class="search-wrapper">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search by Q no. (e.g. Q10 B), title, data structure, or algorithm..."
+              autocomplete="off"
+              aria-label="Search practical experiments"
+            />
+            <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="Clear search">
+              ✕
+            </button>
+          </div>
+          <div class="search-hints">
+            <span>Try:</span>
+            <button type="button" class="hint-chip" data-query="Stack">Stack</button>
+            <button type="button" class="hint-chip" data-query="Q10 B">Q10 B</button>
+            <button type="button" class="hint-chip" data-query="Recursive">Recursive</button>
+            <button type="button" class="hint-chip" data-query="Bubble Sort">Bubble Sort</button>
+            <button type="button" class="hint-chip" data-query="Linked List">Linked List</button>
+          </div>
+        </div>
+
+        <!-- Live Search Results Container -->
+        <section id="searchResultsSection" class="search-results-panel hidden" aria-live="polite">
+          <div class="search-results-header">
+            <h2 id="searchResultsTitle">Search Results</h2>
+            <span id="searchResultsCount" class="results-count"></span>
+          </div>
+          <div id="searchResultsGrid" class="experiments-grid"></div>
+          <div id="searchEmptyState" class="empty-state hidden">
+            <div class="empty-icon">🔍</div>
+            <h3>No matching experiments found</h3>
+            <p>Try searching by question number (like <code>Q1A</code>, <code>Q10 B</code>), data structure (<code>BST</code>, <code>Stack</code>), or algorithm (<code>Shell Sort</code>).</p>
+            <button type="button" id="resetSearchEmptyBtn" class="btn btn-secondary">Clear Search</button>
+          </div>
+        </section>
+
+        <!-- Statistics (Reflects actual 5 topic groups from the PDF index) -->
+        <div class="stats-grid">
+          <div class="stat-card glass-card">
+            <span class="stat-value">30</span>
+            <span class="stat-label">Total Experiments</span>
+          </div>
+          <div class="stat-card glass-card">
+            <span class="stat-value">15</span>
+            <span class="stat-label">Total Questions (Q1–Q15)</span>
+          </div>
+          <div class="stat-card glass-card">
+            <span class="stat-value">5</span>
+            <span class="stat-label">Categories</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Cards -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Browse by Category</h2>
+            <p class="section-desc">Organized into the 5 core topic groups from SET-01</p>
+          </div>
+        </div>
+        <div id="categoryCardsGrid" class="category-grid">
+          <div class="loading-box">Loading categories...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Experiments -->
+    <section class="section" id="all-experiments">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">All Practical Experiments</h2>
+            <p class="section-desc">Click any experiment to view theory, algorithm, C code, output, and viva Q&amp;As</p>
+          </div>
+          <div class="filter-pills" id="categoryFilterPills">
+            <button type="button" class="filter-pill active" data-category="All">All (30)</button>
+            <button type="button" class="filter-pill" data-category="Searching">Searching</button>
+            <button type="button" class="filter-pill" data-category="Stack & Queue">Stack &amp; Queue</button>
+            <button type="button" class="filter-pill" data-category="Linked List">Linked List</button>
+            <button type="button" class="filter-pill" data-category="Binary Search Tree">Binary Search Tree</button>
+            <button type="button" class="filter-pill" data-category="Sorting">Sorting</button>
+          </div>
+        </div>
+        <div id="allExperimentsGrid" class="experiments-grid">
+          <div class="loading-box">Loading experiments...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-card glass-card">
+          <div class="about-badge">About DS Practical Hub</div>
+          <h2>Built for Fast Revision During College Lab Exams</h2>
+          <p>
+            DS Practical Hub organizes all <strong>30 C programs</strong> across <strong>Q1(A) to Q15(B)</strong> from
+            <em>SET-01: Data Structures using C (Solutions with Theory)</em> into an instant-search developer dashboard.
+            Read the complete theory and step-by-step algorithms, copy clean C code in one click, bookmark key programs
+            locally in your browser, and revise with supplementary viva questions.
+          </p>
+          <div class="about-meta">
+            <span>⚡ 100% Static &amp; Offline-Friendly Architecture</span>
+            <span>💾 Bookmarks Saved via LocalStorage</span>
+            <span>📋 One-Click Clean Code Copy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>DS Practical Hub</strong> — Data Structures using C (SET-01)</p>
+      <p class="footer-note">Designed for fast exam-time lookup &amp; revision.</p>
+    </div>
+  </footer>
+
+  <script src="js/bookmarks.js"></script>
+  <script src="js/experiments.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+```
+
+---
