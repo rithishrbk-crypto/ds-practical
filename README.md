@@ -7,6 +7,8 @@ A fast, dark-themed static web application built with **HTML5, CSS3, Vanilla Jav
 - **Complete PDF Content:** All 30 experiments with original questions, theory, real-time examples, applications, pros/cons, algorithms, complete C programs, sample outputs, and results.
 - **One-Click Copy:** Copy clean C source code directly to clipboard.
 - **Bookmarks:** Save and manage important experiments locally using `localStorage`.
+- **Custom Themes:** Choose and save a custom accent color across the site.
+- **Classified Access:** Review the responsive notice and agree before accessing site pages; authorization lasts for the browser session.
 - **Viva Prep:** Expandable accordion-style viva questions and answers for every experiment.
 - **Mobile Responsive:** Works across phones, tablets, laptops, and desktops.
 

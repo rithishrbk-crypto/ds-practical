@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A classified access notice for DS Practical Hub." />
+  <title>CLASSIFIED NOTICE — DS Practical Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="classified-page">
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">&lt;/&gt;</span>
+        <span class="brand-text">DS Practical <span class="accent-text">Hub</span></span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#all-experiments" class="nav-link">All Experiments</a>
+        <a href="bookmarks.html" class="nav-link">
+          Bookmarks <span class="nav-badge" id="navBookmarkCount">0</span>
+        </a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="classified.html" class="nav-link active" aria-current="page">Classified</a>
+        <label class="theme-picker" for="themeColorPicker">
+          <span>Theme color</span>
+          <input type="color" id="themeColorPicker" value="#e879f9" title="Choose a custom theme color" />
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container classified-main">
+    <article class="classified-terminal" aria-labelledby="classifiedTitle">
+      <div class="classified-topline">
+        <span class="classified-indicator"><span class="classified-indicator-light"></span> CLASSIFIED</span>
+        <span class="classified-clearance">SECURITY LEVEL: MAXIMUM</span>
+      </div>
+
+      <header class="classified-heading">
+        <p class="classified-eyebrow">DS PRACTICAL HUB — CONFIDENTIAL ACCESS</p>
+        <h1 id="classifiedTitle"><span aria-hidden="true">⚠️</span> CLASSIFIED NOTICE</h1>
+        <p class="classified-welcome">Welcome, Agent.</p>
+        <p class="classified-intro">Before using this platform, you are required to read and agree to the following rules.</p>
+      </header>
+
+      <section class="classified-rules" aria-label="Confidentiality rules">
+        <article class="classified-rule">
+          <h2>RULE 01 — NO CREATOR DISCLOSURE</h2>
+          <p>The identity of the developer(s) behind this platform is strictly confidential. If someone asks who created it, you know nothing. Absolutely nothing. 🤐</p>
+        </article>
+        <article class="classified-rule">
+          <h2>RULE 02 — USE AT YOUR OWN RISK</h2>
+          <p>This platform is provided for educational and reference purposes. Your decisions are your responsibility.</p>
+        </article>
+        <article class="classified-rule">
+          <h2>RULE 03 — NO SCREENSHOTS WITHOUT PERMISSION</h2>
+          <p>Think twice before sharing screenshots, links or internal details with random people.</p>
+        </article>
+        <article class="classified-rule">
+          <h2>RULE 04 — MAINTAIN SILENCE</h2>
+          <p>Don't unnecessarily discuss this platform in front of faculty, staff or anyone who doesn't need to know about it.</p>
+        </article>
+        <article class="classified-rule">
+          <h2>RULE 05 — DON'T BLAME THE DEVELOPER</h2>
+          <p>The developer is innocent until proven otherwise. (Just kidding. Mostly.) 💀</p>
+        </article>
+        <article class="classified-rule">
+          <h2>RULE 06 — SHARE RESPONSIBLY</h2>
+          <p>Don't misuse the platform. Keep it helpful for everyone.</p>
+        </article>
+      </section>
+
+      <section class="classified-warning">
+        <h2>FINAL WARNING</h2>
+        <p>If you have reached this page, you are officially part of the inner circle.</p>
+        <p class="classified-remember">Remember:</p>
+        <p class="classified-emphasis">You saw nothing. You heard nothing. You know nothing.</p>
+        <p>Stay smart. Stay calm. And whatever happens...</p>
+        <p class="classified-emphasis">THE DEVELOPER WAS NEVER HERE. <span aria-hidden="true">🫡</span></p>
+      </section>
+
+      <p class="classified-status">STATUS: CLASSIFIED <span>|</span> ACCESS: AUTHORIZED <span>|</span> SECRECY: MAXIMUM</p>
+
+      <div class="classified-actions">
+        <p id="accessGrantedMessage" class="classified-grant hidden" role="status" aria-live="polite">
+          &gt; IDENTITY PROTECTION PROTOCOL ACTIVATED.
+        </p>
+        <button type="button" id="proceedButton" class="classified-proceed">
+          I UNDERSTAND. PROCEED →
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer classified-footer">
+    <div class="container footer-inner">
+      <p>This message will self-destruct... just kidding, we don't have that budget. 💀</p>
+    </div>
+  </footer>
+
+  <script src="js/bookmarks.js"></script>
+  <script src="js/experiments.js"></script>
+  <script src="js/classified-page.js"></script>
+</body>
+</html>
